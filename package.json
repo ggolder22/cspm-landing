@@ -5,7 +5,7 @@
   "scripts": {
     "build": "npx @11ty/eleventy",
     "dev": "npx @11ty/eleventy --serve --watch",
-    "test:unit": "node --test tests/calc.test.js tests/contact.test.js",
+    "test:unit": "node --test tests/calc.test.js tests/contact.test.js tests/footprint.test.js",
     "test:site": "node scripts/check-site.js",
     "test": "npm run test:unit && npm run build && npm run test:site"
   },

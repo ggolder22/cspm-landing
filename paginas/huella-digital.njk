@@ -1,0 +1,102 @@
+---
+layout: layouts/page.njk
+permalink: /huella-digital/
+title: Huella digital de este sitio
+seoTitle: "Huella de carbono e hídrica de este sitio web — CSPM"
+description: "Cómo estima CSPM, en vivo, la huella de carbono y la huella hídrica de cada visita a su sitio web: datos transferidos, modelo Sustainable Web Design y límites del cálculo."
+eyebrow: Medimos lo que hacemos
+heading: "La huella de carbono e hídrica de tu visita, en vivo"
+lead: "Navegar también consume energía y agua. Este sitio estima, mientras lo recorrés, cuánto suman los datos que descargaste."
+breadcrumbs:
+  - { label: "Huella digital del sitio", url: "/huella-digital/" }
+---
+{%- set op = footprint.energy.operational -%}
+{%- set emb = footprint.energy.embodied -%}
+{%- set kwhOp = op.dataCenter + op.network + op.device -%}
+{%- set kwhGb = kwhOp + emb.dataCenter + emb.network + emb.device -%}
+{%- set gGb = kwhGb * footprint.gridIntensity -%}
+{%- set lGb = op.dataCenter * footprint.water.dataCenterOnSite + kwhOp * footprint.water.electricityGeneration -%}
+
+<section class="section section--dark" aria-labelledby="t-live">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Tu visita, hasta ahora</p>
+      <h2 id="t-live">Se actualiza con cada página que abrís</h2>
+      <p class="lead">Los valores suman todas las páginas de este sitio que viste en esta pestaña. Si un archivo ya estaba guardado en tu navegador, no se vuelve a descargar y no suma.</p>
+    </div>
+    <dl class="fp-board">
+      <div class="fp-board__item fp-board__item--co2"><dt>Carbono</dt><dd><span data-fp="co2">—</span><small data-fp="co2u">CO₂e</small></dd></div>
+      <div class="fp-board__item fp-board__item--agua"><dt>Agua</dt><dd><span data-fp="water">—</span><small data-fp="wateru">de agua</small></dd></div>
+      <div class="fp-board__item"><dt>Energía</dt><dd><span data-fp="kwh">—</span><small>estimada</small></dd></div>
+      <div class="fp-board__item"><dt>Datos</dt><dd><span data-fp="bytes">—</span><small>en <span data-fp="pages">1</span> página(s)</small></dd></div>
+    </dl>
+    <noscript><p class="mt-5">El medidor necesita JavaScript. Sin él, el sitio funciona igual, pero no puede leer cuántos datos descargó tu navegador.</p></noscript>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="t-calc">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Cómo se calcula</p>
+      <h2 id="t-calc">Tres pasos, todos en tu navegador</h2>
+      <ol class="steps">
+        <li><h3>Medir los datos transferidos</h3><p>El navegador informa cuántos bytes descargó de cada archivo de la página (documento, estilos, scripts, tipografías). Se usa ese valor real, no un promedio.</p></li>
+        <li><h3>Convertir datos en energía</h3><p>Cada gigabyte transferido se multiplica por {{ kwhGb | round(3) }} kWh: la energía de los centros de datos, las redes y tu dispositivo, incluida una parte de la energía de fabricarlos (modelo Sustainable Web Design v4).</p></li>
+        <li><h3>Convertir energía en carbono y agua</h3><p>El carbono usa la intensidad media mundial de la red eléctrica ({{ footprint.gridIntensity }} g CO₂e/kWh). El agua suma la refrigeración de los centros de datos y el agua consumida al generar la electricidad.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Fórmulas</h3>
+      <div class="callout">
+        <p class="mono">E = GB × {{ kwhGb | round(3) }} kWh/GB</p>
+        <p class="mono">CO₂e = E × {{ footprint.gridIntensity }} g/kWh</p>
+        <p class="mono mb-0">Agua = GB × {{ op.dataCenter }} kWh/GB × {{ footprint.water.dataCenterOnSite }} L/kWh + GB × {{ kwhOp | round(3) }} kWh/GB × {{ footprint.water.electricityGeneration }} L/kWh</p>
+      </div>
+      <p class="mt-5">Con estos factores, cada gigabyte equivale a unos <strong>{{ gGb | round(0) }} g CO₂e</strong> y <strong>{{ lGb | round(2) }} L de agua</strong>. Una visita típica a este sitio descarga unos pocos cientos de kilobytes: miligramos de CO₂e y fracciones de mililitro de agua.</p>
+      <h3 class="mt-6">Factores utilizados</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Factor</th><th scope="col">Valor</th></tr></thead>
+          <tbody>
+            <tr><td>Energía operativa: centro de datos / red / dispositivo</td><td class="mono">{{ op.dataCenter }} / {{ op.network }} / {{ op.device }} kWh/GB</td></tr>
+            <tr><td>Energía incorporada (fabricación): centro de datos / red / dispositivo</td><td class="mono">{{ emb.dataCenter }} / {{ emb.network }} / {{ emb.device }} kWh/GB</td></tr>
+            <tr><td>Intensidad de carbono de la red eléctrica (media mundial)</td><td class="mono">{{ footprint.gridIntensity }} g CO₂e/kWh</td></tr>
+            <tr><td>Agua de refrigeración en centros de datos</td><td class="mono">{{ footprint.water.dataCenterOnSite }} L/kWh</td></tr>
+            <tr><td>Agua consumida en la generación eléctrica</td><td class="mono">{{ footprint.water.electricityGeneration }} L/kWh</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-lim">
+  <div class="container split split--even">
+    <div>
+      <p class="eyebrow">Límites</p>
+      <h2 id="t-lim">Qué es y qué no es este número</h2>
+      <ul class="check-list">
+        <li>Es una <strong>estimación ilustrativa</strong> basada en un modelo público. No es un inventario de gases de efecto invernadero ni una medición verificada por terceros.</li>
+        <li>Usa promedios: no conoce la red eléctrica que alimenta tu conexión ni la eficiencia de tu dispositivo.</li>
+        <li>Los factores de agua provienen de un estudio sobre centros de datos de Estados Unidos y se usan como orden de magnitud. La energía de fabricación no se incluye en el cálculo de agua.</li>
+        <li>Algunos servidores externos (por ejemplo, el de tipografías) pueden no informar el tamaño de sus archivos: en ese caso el valor queda por debajo del real.</li>
+        <li>Mide tu visita, no el total de visitantes del sitio. No se envía ni se guarda fuera de tu navegador.</li>
+      </ul>
+    </div>
+    <div>
+      <p class="eyebrow">Por qué lo mostramos</p>
+      <h2>Medir con método, también en lo pequeño</h2>
+      <p>El mismo criterio que aplicamos en un inventario de huella de carbono o hídrica: declarar el alcance, los factores y sus fuentes, y separar lo medido de lo estimado.</p>
+      <p>Por eso el sitio es liviano: sin videos de fondo, sin rastreadores publicitarios y con archivos comprimidos y guardados en caché.</p>
+      <h3 class="mt-6">Fuentes</h3>
+      <ul>
+        {%- for s in footprint.sources %}
+        <li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{%- set cta = { title: "¿Querés medir la huella de tu operación?", text: "Un inventario de huella de carbono o hídrica con datos reales de tu empresa, alcance declarado y factores documentados.", label: "Consultar por un inventario", servicio: "inventario-huella-de-carbono" } -%}
+{% include "partials/cta-band.njk" %}

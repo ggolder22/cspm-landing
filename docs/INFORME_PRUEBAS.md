@@ -47,3 +47,13 @@ Sin imágenes en el camino crítico salvo SVG inline. Fuentes de Google con `dis
 - **Envío real de correo**: requiere `RESEND_API_KEY` y dominio verificado (pendiente).
 - **OAuth del CMS**: no modificado; verificar en el preview que `/admin/` inicia sesión (la CSP excluye `/admin/` a propósito).
 - Lectores de pantalla y Safari/iOS: pendiente de prueba manual.
+
+## Ronda de animaciones y medidor de huella (diciembre 2026)
+- Pruebas unitarias: 26/26 (se agregan 4 de `tests/footprint.test.js`: energía y CO₂e por GB, agua, linealidad y unidades).
+- Build y auditoría: 45 páginas HTML, 44 URLs en el sitemap, sin errores.
+- Chrome sin interfaz, manejado por el protocolo DevTools con desplazamiento real:
+  - menú flotante, menú oculto al bajar, panel del medidor abierto, menú móvil animado;
+  - acumulación entre páginas: 3 páginas, 297 KB, 45 mg CO₂e y 0,48 mL de agua;
+  - ningún error de JavaScript en 8 páginas;
+  - todas las apariciones al hacer scroll se completan.
+- **Corrección**: las 5 herramientas con tabla desbordaban horizontalmente en el celular (1033 px en una pantalla de 390 px). El texto oculto "Acciones", posicionado de forma absoluta, se escapaba del contenedor con scroll. Se corrigió con `position: relative` en `.table-wrap`. La prueba anterior, hecha con un iframe, no lo había detectado.

@@ -65,3 +65,13 @@ SVG de trazo 1,8 px en `partials/icons.njk` (sin emojis). `aria-hidden` siempre.
 
 ## Accesibilidad (objetivo WCAG 2.2 AA)
 Skip-link, un `h1` por página, landmarks, menú móvil con `aria-expanded`, submenús operables por teclado y Escape, objetivos táctiles ≥ 40 px, contraste de texto ≥ 4,5:1 en los pares usados.
+
+## Movimiento (diciembre 2026)
+- **Menú flotante**: al bajar más de 24 px, el encabezado se convierte en una píldora translúcida (`.site-header.is-floating`). Se oculta al seguir bajando después de 480 px y vuelve al subir o al recibir foco (`.is-hidden`). Nunca se oculta con un menú o submenú abierto.
+- **Barra de progreso** de lectura (`.scroll-progress`) en el borde superior.
+- **Menú móvil**: aparece con un fundido y desplazamiento, sus ítems entran escalonados y el ícono de hamburguesa se transforma en una ×.
+- **Encabezados**: fondo con luces que se mueven lentamente (`cspm-drift`, 24 s) y entrada escalonada de título, bajada y botones al cargar.
+- **Aparición al hacer scroll**: `site.js` agrega `.reveal` solo a los bloques que están por debajo de la pantalla al cargar, para que nada parpadee. Sin JavaScript todo queda visible.
+- **Microinteracciones**: las tarjetas enlazadas se elevan, las flechas de botones y enlaces se desplazan y los íconos de tarjeta giran levemente.
+- **Accesibilidad**: con `prefers-reduced-motion: reduce` no se aplican las apariciones al hacer scroll, los números del medidor no se animan y las animaciones CSS duran 0,01 ms y se reproducen una sola vez.
+- **Medidor de huella digital** (`.fp`): píldora fija abajo a la izquierda que se puede abrir (panel con detalle) y minimizar. Se oculta al imprimir. Ver `docs/DECISIONES.md`.
