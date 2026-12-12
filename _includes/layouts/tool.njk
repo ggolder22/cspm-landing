@@ -8,7 +8,7 @@ scripts: ["/js/calc.js", "/js/tools.js"]
 <section class="section section--white">
   <div class="container">
     <div class="callout mb-6"><p><strong>Herramienta ilustrativa.</strong> Calcula con los datos y supuestos que ingresás vos; no contiene factores de emisión ni datos de referencia validados y sus resultados <strong>no son verificados</strong>. Sirve para dimensionar escenarios, no para reportar. Los datos no se envían a ningún servidor.</p></div>
-    <form class="tool" data-tool="{{ toolSlug }}" novalidate>
+    <form class="tool{% if wide %} tool--wide{% endif %}" data-tool="{{ toolSlug }}" novalidate>
       <div class="tool__inputs">
         {{ content | safe }}
       </div>

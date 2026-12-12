@@ -1,6 +1,6 @@
 /* CSPM — cálculos de las herramientas de escenarios (puros, sin DOM).
    Todas las funciones son aritméticas e ilustrativas: no contienen factores de emisión
-   ni datos de referencia. Ver docs/HERRAMIENTAS.md para fórmulas y supuestos. */
+   ni datos de referencia. Fórmulas y supuestos visibles en cada página de /herramientas/. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.CSPMCalc = factory();

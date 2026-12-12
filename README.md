@@ -1,49 +1,47 @@
-# CSPM — Landing Page
-## Instrucciones para subir a Vercel
+# CSPM — www.cspm.com.ar
 
-### Archivos incluidos
-- `index.html` — la landing page completa
-- `vercel.json` — configuración de Vercel
-- `README.md` — este archivo
+Sitio corporativo de CSPM, Ingeniería Ambiental e Industrial. Eleventy 3 (Nunjucks) + funciones serverless de Vercel + Decap CMS para el blog.
 
----
+## Ejecutar localmente
+Requisitos: Node.js 18 o superior.
 
-### OPCIÓN A — Subir sin cuenta de GitHub (más fácil)
+```bash
+npm install
+npm run dev        # http://localhost:8080 con recarga automática
+npm run build      # genera _site/
+npm test           # pruebas unitarias + build + auditoría del sitio
+```
 
-1. Entrá a **vercel.com**
-2. Hacé clic en "Sign Up" → elegí "Continue with Email"
-3. Una vez dentro, hacé clic en "Add New" → "Project"
-4. Elegí **"Deploy from your computer"** o arrastrá la carpeta completa
-5. Subí esta carpeta entera (`cspm-vercel`)
-6. Vercel detecta el `vercel.json` y despliega automáticamente
-7. En 30 segundos tenés una URL tipo `cspm-landing.vercel.app`
+`npm run dev` no ejecuta las funciones de `/api/`. Para probar el formulario de punta a punta: `npx vercel dev` (requiere la CLI de Vercel y las variables de entorno).
 
----
+## Estructura
+```
+_data/          contenido: site, units, products, sectors, tools, faqs, bim, nav…
+_includes/      layouts (base, page, post, tool) y parciales
+*.njk           páginas (index, nosotros, environmental-bim, proyectos, recursos, contacto…)
+soluciones/ servicios/ industrias/ herramientas/   páginas generadas desde _data
+blog/posts/     artículos (los edita Decap CMS desde /admin/)
+css/cspm.css    sistema de diseño
+js/             site.js, contact*.js, calc.js, tools.js
+api/            auth.js (OAuth del CMS), contact.js (formulario)
+lib/schema.js   datos estructurados
+scripts/ tests/ auditoría y pruebas
+docs/           auditoría, plan, arquitectura, design system, SEO, formularios, pruebas, pendientes, decisiones
+legacy/         sitio anterior (no se publica)
+```
 
-### OPCIÓN B — Con GitHub (recomendado para actualizaciones fáciles)
+## Editar contenido
+- Servicios, sectores, preguntas frecuentes: editar los archivos de `_data/`. Cada objeto genera su página.
+- Blog: `https://www.cspm.com.ar/admin/` (sin cambios respecto del sitio anterior).
 
-1. Creá una cuenta en **github.com**
-2. Creá un repositorio nuevo llamado `cspm-landing`
-3. Subí los dos archivos (`index.html` y `vercel.json`)
-4. Entrá a **vercel.com** → "Sign Up" → "Continue with GitHub"
-5. Autorizá Vercel → "Add New Project" → seleccioná el repo `cspm-landing`
-6. Hacé clic en "Deploy" — listo
+## Desplegar en Vercel
+El proyecto ya está conectado a Vercel desde GitHub (`ggolder22/cspm-landing`). Vercel usa `vercel.json` (build `npm run build`, salida `_site`).
 
-**Ventaja:** cada vez que quieras cambiar algo, solo actualizás el archivo en GitHub y Vercel redesplega solo.
+1. Cargar en Vercel → Settings → Environment Variables: `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (ver `docs/FORMULARIOS.md`). Mantener `OAUTH_CLIENT_ID` y `OAUTH_CLIENT_SECRET`.
+2. Subir la rama `redesign/cspm-environmental-engineering`: Vercel crea un **preview** (no afecta producción).
+3. Revisar el preview: navegación, formulario, `/admin/`.
+4. Para publicar: merge a `main`. **Requiere aprobación del titular.**
+5. En Settings → Domains, dejar `www.cspm.com.ar` como primario con redirección desde `cspm.com.ar`.
+6. Enviar `https://www.cspm.com.ar/sitemap.xml` en Search Console.
 
----
-
-### Conectar tu dominio propio (ej: cspm.com.ar)
-
-Una vez que el sitio esté en Vercel:
-
-1. En el panel de Vercel → tu proyecto → "Settings" → "Domains"
-2. Escribí tu dominio (ej: `cspm.com.ar`) → "Add"
-3. Vercel te muestra los registros DNS a configurar
-4. En Google Domains / Squarespace → DNS → agregás esos registros
-5. En 24-48hs el dominio apunta a tu landing
-
----
-
-### Soporte
-Si algo no funciona, el chat de soporte de Vercel está en **vercel.com/support**
+Pendientes completos: `docs/CONFIGURACIONES_PENDIENTES.md`.

@@ -393,9 +393,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }
 .kpi__value { font-size: var(--fs-xl); font-weight: 700; color: var(--blanco); font-variant-numeric: tabular-nums; line-height: 1.15 }
 .kpi__value small { font-size: var(--fs-sm); font-weight: 500; color: var(--acero-300); margin-left: .3rem }
 .tool__results .callout--dark { margin-top: var(--sp-4) }
-.tool-table input, .tool-table select { width: 100%; min-width: 96px; min-height: 40px; padding: .4rem .5rem; border: 1.5px solid var(--acero-300); border-radius: var(--radius-sm); font: inherit; background: var(--blanco) }
+.tool-table input, .tool-table select { width: 100%; min-width: 84px; min-height: 40px; padding: .4rem .5rem; border: 1.5px solid var(--acero-300); border-radius: var(--radius-sm); font: inherit; background: var(--blanco) }
 .tool-table td { padding: .45rem .5rem }
-.tool-table input[type="text"], .tool-table select { min-width: 150px }
+.tool-table input[type="text"], .tool-table select { min-width: 124px }
 .tool-table .row-remove { background: none; border: 0; color: var(--alerta); cursor: pointer; font-size: 1.1rem; min-width: 36px; min-height: 36px }
 .bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: .35rem }
 .bar > span { display: block; height: 100%; background: var(--ocre-claro); width: 0; transition: width .3s }
@@ -461,3 +461,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }
   .hero, .page-hero, .section--dark { background: none !important; color: #000 !important }
   .hero h1, .page-hero h1 { color: #000 !important }
 }
+
+/* Herramientas tabulares: tabla a ancho completo, resultado debajo */
+@media (min-width: 1024px) {
+  .tool--wide { grid-template-columns: 1fr }
+  .tool--wide .tool__results { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--sp-6); align-items: start }
+  .tool--wide .tool__results > .tool__badge, .tool--wide .tool__results > h2 { grid-column: 1 / -1; justify-self: start }
+}
+.table-hint { font-size: var(--fs-xs); color: var(--acero-600); margin-top: var(--sp-2) }
+@media (min-width: 1400px) { .table-hint { display: none } }
