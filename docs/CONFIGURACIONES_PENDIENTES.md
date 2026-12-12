@@ -18,3 +18,12 @@ Ordenadas por impacto comercial.
 | 12 | Unificar marca en redes: la placa de LinkedIn dice "Carbon Stock Performance Methodology", `cspm-landing.vercel.app` y un Gmail | Titular | Coherencia |
 | 13 | Mejoras de seguridad del CMS: validar `state` en `api/auth.js`, fijar versión y SRI de Decap | Desarrollo | — |
 | 14 | Versión en inglés `/en/` para Environmental BIM y Carbon & Water, si aparece demanda internacional | Desarrollo | — |
+
+## Versión de prueba pública (diciembre 2026)
+- A pedido del titular se desactivó **Vercel Authentication** en el proyecto: Settings → Deployment Protection, con `ssoProtection: null`. Desde entonces, todas las vistas previas (`*.vercel.app`) se abren sin login.
+- Las vistas previas no se indexan: `vercel.json` envía `X-Robots-Tag: noindex` a todo dominio que no sea `cspm.com.ar` o `www.cspm.com.ar`, y el `canonical` de cada página apunta a `www.cspm.com.ar`.
+- Direcciones para compartir:
+  - `https://cspm-rediseno.vercel.app`: alias fijo a un despliegue puntual. Hay que volver a apuntarlo después de cada push con `vercel alias set <url-del-despliegue> cspm-rediseno.vercel.app`.
+  - `https://cspm-landing-git-redesign-cspm-envir-64e7d4-ggolder22s-projects.vercel.app`: se actualiza sola con cada push a la rama.
+- **Para revertir**: en Settings → Deployment Protection, activar Vercel Authentication con "Standard Protection".
+- El formulario de contacto en la vista previa responde "no fue enviada" y ofrece el enlace por correo hasta que se configure Resend.
