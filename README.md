@@ -18,7 +18,7 @@ npm test           # pruebas unitarias + build + auditoría del sitio
 ```
 _data/          contenido: site, units, products, sectors, tools, faqs, bim, nav…
 _includes/      layouts (base, page, post, tool) y parciales
-*.njk           páginas (index, nosotros, environmental-bim, proyectos, recursos, contacto…)
+paginas/        páginas sueltas (index, nosotros, environmental-bim, proyectos, recursos, contacto, sitemap, robots…); cada una fija su URL con `permalink`
 soluciones/ servicios/ industrias/ herramientas/   páginas generadas desde _data
 blog/posts/     artículos (los edita Decap CMS desde /admin/)
 css/cspm.css    sistema de diseño
@@ -29,6 +29,8 @@ scripts/ tests/ auditoría y pruebas
 docs/           auditoría, plan, arquitectura, design system, SEO, formularios, pruebas, pendientes, decisiones
 legacy/         sitio anterior (no se publica)
 ```
+
+En la raíz quedan solo los archivos que las herramientas buscan ahí y no se pueden mover: `package.json` y `package-lock.json` (npm), `vercel.json` (Vercel), `.eleventy.js` y `.eleventyignore` (Eleventy), `.gitignore` (git) y `README.md` (portada del repositorio en GitHub).
 
 ## Editar contenido
 - Servicios, sectores, preguntas frecuentes: editar los archivos de `_data/`. Cada objeto genera su página.

@@ -53,10 +53,10 @@ Los gerentes de sustentabilidad que trabajan con GHG Protocol, GRI 306, SASB o T
 
 Esto crea una distorsión: las empresas que invierten en economía circular —recuperando paneles, baterías o luminarias para darles vida útil extendida— no pueden contabilizar ese beneficio de forma estandarizada. El mercado no ve el valor. Los reportes no lo capturan. Los incentivos desaparecen.
 
-La metodología CSPM (Carbon Stock Performance Methodology) fue desarrollada para cerrar exactamente esa brecha. No reemplaza al LCA. Lo extiende hacia donde el LCA termina.
+La metodología CSPM (Circular Solar Process Management) fue desarrollada para cerrar exactamente esa brecha. No reemplaza al LCA. Lo extiende hacia donde el LCA termina.
 
 Este es el primer artículo de una serie técnica sobre economía circular y contabilidad de carbono aplicada a paneles fotovoltaicos, baterías y luminarias.
 
 En el próximo: el caso real completo con los cuatro stages de emisión, los cálculos detallados y lo que eso significa para empresas que gestionan activos solares al final de su vida útil.
 
-*Ing. Germán Golder — Director de CSPM (Carbon Stock Performance Methodology)Carbon accounting framework alineado con GHG Protocol, GRI 306, SASB, ISO 14064 y TCFD*
+*Ing. Germán Golder — Director de CSPM (Circular Solar Process Management)*

@@ -51,6 +51,7 @@ Inicio · Nosotros · Soluciones ▾ (Consulting, Carbon & Water, Circular, Engi
 
 ## Plantillas
 ```
+paginas/*.njk                  páginas sueltas; la URL sale del permalink de cada archivo, no de la carpeta
 _includes/layouts/base.njk     <head> SEO, header, footer, scripts
 _includes/layouts/page.njk     base + hero de página + breadcrumbs
 _includes/layouts/post.njk     artículo (sobre base)
