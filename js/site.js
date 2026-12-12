@@ -59,6 +59,7 @@
   function menuBusy() {
     return (nav && nav.classList.contains('is-open')) ||
       document.querySelector('.submenu-toggle[aria-expanded="true"]') ||
+      document.querySelector('.fp.is-open') ||
       (header && header.contains(document.activeElement) && document.activeElement !== document.body);
   }
 

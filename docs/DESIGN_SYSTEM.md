@@ -74,4 +74,4 @@ Skip-link, un `h1` por página, landmarks, menú móvil con `aria-expanded`, sub
 - **Aparición al hacer scroll**: `site.js` agrega `.reveal` solo a los bloques que están por debajo de la pantalla al cargar, para que nada parpadee. Sin JavaScript todo queda visible.
 - **Microinteracciones**: las tarjetas enlazadas se elevan, las flechas de botones y enlaces se desplazan y los íconos de tarjeta giran levemente.
 - **Accesibilidad**: con `prefers-reduced-motion: reduce` no se aplican las apariciones al hacer scroll, los números del medidor no se animan y las animaciones CSS duran 0,01 ms y se reproducen una sola vez.
-- **Medidor de huella digital** (`.fp`): píldora fija abajo a la izquierda que se puede abrir (panel con detalle) y minimizar. Se oculta al imprimir. Ver `docs/DECISIONES.md`.
+- **Medidor de huella digital** (`.fp`): franja oscura bajo el menú, visible en todas las páginas. Con el menú flotante se convierte en una pestaña centrada bajo la píldora. Al tocarla se abre un panel con detalle; mientras los números suben, brillan y una línea recorre la franja. Se oculta al imprimir. Ver `docs/DECISIONES.md`.

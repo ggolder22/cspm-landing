@@ -143,24 +143,16 @@
     if (!widget) { animateTo(); return; }
     var pill = widget.querySelector('.fp__pill');
     var panel = document.getElementById('fp-panel');
-    var close = widget.querySelector('.fp__min');
 
     function setOpen(open) {
       pill.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
       widget.classList.toggle('is-open', open);
     }
-    function setMin(min) {
-      widget.classList.toggle('is-min', min);
-      if (min) setOpen(false);
-      try { if (min) localStorage.setItem(MIN_KEY, '1'); else localStorage.removeItem(MIN_KEY); } catch (e) {}
-    }
 
     pill.addEventListener('click', function () {
-      if (widget.classList.contains('is-min')) { setMin(false); return; }
       setOpen(pill.getAttribute('aria-expanded') !== 'true');
     });
-    if (close) close.addEventListener('click', function () { setMin(true); pill.focus(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && widget.classList.contains('is-open')) { setOpen(false); pill.focus(); }
     });
@@ -168,10 +160,8 @@
       if (widget.classList.contains('is-open') && !widget.contains(e.target)) setOpen(false);
     });
 
-    var min = false;
-    try { min = localStorage.getItem(MIN_KEY) === '1'; } catch (e) {}
     widget.hidden = false;
-    if (min) widget.classList.add('is-min');
+    try { localStorage.removeItem(MIN_KEY); } catch (e) {} // versión anterior: el medidor se podía minimizar
     requestAnimationFrame(function () {
       widget.classList.add('is-in');
       setTimeout(animateTo, reduce ? 0 : 500);

@@ -64,6 +64,27 @@
       </ul>
     </nav>
   </div>
+  <aside class="fp" id="fp" aria-label="Huella digital estimada de tu visita" hidden>
+    <div class="fp__bar">
+      <button class="fp__pill" type="button" aria-expanded="false" aria-controls="fp-panel">
+        <span class="fp__live" aria-hidden="true"></span>
+        <span class="fp__label"><span class="fp__label-long">Huella de tu visita · </span>en vivo</span>
+        <span class="fp__metric fp__metric--co2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg><b data-fp="co2">0</b><small data-fp="co2u">mg CO₂e</small></span>
+        <span class="fp__metric fp__metric--agua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><b data-fp="water">0</b><small data-fp="wateru">mL de agua</small></span>
+        <span class="fp__more"><span class="fp__more-text">Cómo se calcula</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button>
+    </div>
+    <div class="fp__panel" id="fp-panel" hidden>
+      <p class="fp__title">Huella digital de tu visita</p>
+      <dl class="fp__dl">
+        <div><dt>Páginas vistas</dt><dd data-fp="pages">1</dd></div>
+        <div><dt>Datos descargados</dt><dd data-fp="bytes">0 KB</dd></div>
+        <div><dt>Energía estimada</dt><dd data-fp="kwh">0 Wh</dd></div>
+      </dl>
+      <p class="fp__note">Se calcula en vivo con los datos que tu navegador descargó de este sitio, usando el modelo Sustainable Web Design. Es una estimación, no una medición verificada, y no sale de tu navegador.</p>
+      <a class="link-arrow" href="/huella-digital/">Ver fórmulas, factores y fuentes</a>
+    </div>
+  </aside>
 </header>
 
 <main id="contenido" tabindex="-1">
@@ -124,27 +145,6 @@
     </div>
   </div>
 </footer>
-<aside class="fp" id="fp" aria-label="Huella digital estimada de tu visita" hidden>
-  <button class="fp__pill" type="button" aria-expanded="false" aria-controls="fp-panel">
-    <span class="fp__live" aria-hidden="true"></span>
-    <span class="fp__metric fp__metric--co2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg><b data-fp="co2">0</b><small data-fp="co2u">mg CO₂e</small></span>
-    <span class="fp__metric fp__metric--agua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><b data-fp="water">0</b><small data-fp="wateru">mL de agua</small></span>
-    <span class="visually-hidden">Ver cómo se calcula la huella de tu visita</span>
-  </button>
-  <div class="fp__panel" id="fp-panel" hidden>
-    <div class="fp__head">
-      <p class="fp__title">Huella digital de tu visita</p>
-      <button class="fp__min" type="button"><span class="visually-hidden">Minimizar el medidor</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 12h12"/></svg></button>
-    </div>
-    <dl class="fp__dl">
-      <div><dt>Páginas vistas</dt><dd data-fp="pages">1</dd></div>
-      <div><dt>Datos descargados</dt><dd data-fp="bytes">0 KB</dd></div>
-      <div><dt>Energía estimada</dt><dd data-fp="kwh">0 Wh</dd></div>
-    </dl>
-    <p class="fp__note">Se calcula en vivo con los datos que tu navegador descargó de este sitio, usando el modelo Sustainable Web Design. Es una estimación, no una medición verificada, y no sale de tu navegador.</p>
-    <a class="link-arrow" href="/huella-digital/">Cómo se calcula</a>
-  </div>
-</aside>
 <script type="application/json" id="fp-factors">{{ footprint | dump | safe }}</script>
 <script src="/js/site.js" defer></script>
 <script src="/js/footprint.js" defer></script>
