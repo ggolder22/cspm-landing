@@ -1,0 +1,44 @@
+---
+layout: layouts/tool.njk
+permalink: /herramientas/simulador-carbono/
+toolSlug: simulador-carbono
+title: Simulador de escenarios de reducción de carbono
+seoTitle: "Simulador de reducción de huella de carbono (escenarios) — CSPM"
+description: "Simulá una línea base de emisiones de GEI con tus datos de actividad y factores de emisión, y compará un escenario de reducción por fuente y alcance. Herramienta ilustrativa."
+lead: "Compará una línea base con un escenario de reducción usando tus datos de actividad y los factores de emisión que elijas."
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+  - { label: "Simulador de carbono", url: "/herramientas/simulador-carbono/" }
+columns:
+  - { key: fuente, label: "Fuente de emisión", type: text, placeholder: "Ej. gasoil camionetas" }
+  - { key: alcance, label: "Alcance", type: select, options: [ { value: "1", label: "1 · directas" }, { value: "2", label: "2 · energía comprada" }, { value: "3", label: "3 · cadena de valor" } ] }
+  - { key: cantidad, label: "Dato de actividad", type: number, unit: "por período" }
+  - { key: unidad, label: "Unidad", type: text, placeholder: "kWh, L, m³…" }
+  - { key: factor, label: "Factor de emisión", type: number, unit: "kg CO₂e / unidad" }
+  - { key: fuenteFactor, label: "Fuente del factor", type: text, placeholder: "Publicación y año" }
+  - { key: m1, label: "Medida 1", type: number, unit: "% reducción", max: 100 }
+  - { key: m2, label: "Medida 2", type: number, unit: "% reducción", max: 100 }
+rows:
+  - { fuente: "Electricidad de red", alcance: "2", unidad: "kWh" }
+  - { fuente: "Gasoil en vehículos propios", alcance: "1", unidad: "L" }
+  - { fuente: "Gas natural", alcance: "1", unidad: "m³" }
+formula: |
+  Línea base de cada fuente   E₀ = A × F
+  Reducción combinada          R = 1 − (1 − m₁) × (1 − m₂)
+  Escenario de cada fuente    E₁ = E₀ × (1 − R)
+  Total                        Σ E₀  y  Σ E₁   [kg CO₂e → t CO₂e ÷ 1000]
+
+  A = dato de actividad · F = factor de emisión (kg CO₂e/unidad)
+  m₁, m₂ = reducciones de medidas sobre la MISMA fuente (en tanto por uno)
+assumptions:
+  - "La herramienta no trae factores de emisión: los ingresás vos con su fuente (por ejemplo, publicaciones oficiales del factor de la red eléctrica o del combustible)."
+  - "Las medidas sobre una misma fuente se combinan en secuencia, no se suman: 30 % + 20 % equivale a 44 %, no a 50 %. Así se evita la doble contabilización."
+  - "Cada consumo debe aparecer una sola vez. La herramienta avisa si una fuente se repite en el mismo alcance."
+  - "Para la electricidad (alcance 2) usá un único método: basado en ubicación o basado en mercado, no ambos."
+  - "El período (mes o año) debe ser el mismo para todas las filas."
+  - "Es un escenario aritmético: no reemplaza un inventario con límites, control de calidad de datos e incertidumbre documentados."
+---
+{%- from "partials/tool-table.njk" import toolTable -%}
+<h2 style="font-size:var(--fs-lg)">Fuentes de emisión</h2>
+<p class="muted" style="font-size:var(--fs-sm)">Una fila por fuente. Las medidas son porcentajes de reducción que estimás para esa fuente.</p>
+{{ toolTable("t-carbono", columns, rows, "Fuentes de emisión y medidas de reducción") }}

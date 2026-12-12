@@ -1,0 +1,96 @@
+---
+layout: layouts/page.njk
+permalink: /nosotros/
+title: Nosotros
+heading: Ingeniería ambiental con criterio industrial
+seoTitle: "Nosotros — CSPM | Ing. Germán Golder Hecker"
+description: "Propósito, misión, visión y valores de CSPM. Dirección técnica del Ing. Germán Ariel Golder Hecker, ingeniero electromecánico (Mat. 5193) y consultor ambiental matriculado en San Juan."
+lead: "CSPM integra ingeniería, gestión ambiental, economía circular y optimización de procesos para mejorar el desempeño ambiental, operativo y económico de las organizaciones."
+eyebrow: Nosotros
+breadcrumbs:
+  - { label: "Nosotros", url: "/nosotros/" }
+---
+<section class="section section--white">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Propósito</p>
+      <h2>Transformar los desafíos ambientales en oportunidades de innovación, eficiencia y desarrollo empresarial.</h2>
+    </div>
+    <div class="stack">
+      <div class="card"><p class="card__code">Misión</p><p style="color:var(--color-text)">Desarrollar soluciones de ingeniería que permitan medir, gestionar y reducir impactos ambientales, optimizar recursos y mejorar el desempeño de las organizaciones.</p></div>
+      <div class="card"><p class="card__code">Visión</p><p style="color:var(--color-text)">Consolidar a CSPM como una empresa referente en ingeniería ambiental, sostenibilidad industrial y economía circular, con alcance regional, nacional e internacional.</p></div>
+      <div class="card"><p class="card__code">Diferencial</p><p style="color:var(--color-text)">No nos limitamos a medir impactos ambientales. Trabajamos para prevenirlos, reducirlos y optimizarlos desde las primeras etapas de ingeniería.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Valores</p>
+      <h2>Cómo trabajamos</h2>
+    </div>
+    <ul class="facts facts--3">
+      <li><strong>Rigor técnico</strong>Métodos, datos y supuestos documentados.</li>
+      <li><strong>Innovación aplicada</strong>Herramientas nuevas cuando resuelven un problema real.</li>
+      <li><strong>Transparencia</strong>Decimos qué es estimación, qué es medición y qué no sabemos.</li>
+      <li><strong>Trazabilidad</strong>Cada número puede seguirse hasta su fuente.</li>
+      <li><strong>Mejora continua</strong>Lo estimado se contrasta con lo medido.</li>
+      <li><strong>Responsabilidad ambiental</strong>Recomendaciones que reducen impacto de verdad.</li>
+      <li><strong>Eficiencia</strong>Esfuerzo proporcional al problema y al tamaño del cliente.</li>
+      <li><strong>Desarrollo local</strong>Capacidad técnica de San Juan para proyectos de la región.</li>
+      <li><strong>Valor para el cliente</strong>Lo ambiental conectado con costo, riesgo y oportunidad.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark" id="german-golder" aria-labelledby="t-person">
+  <div class="container">
+    <div class="profile">
+      <div class="profile__badge" aria-hidden="true">{{ site.person.initials }}</div>
+      <div>
+        <p class="eyebrow">Dirección técnica</p>
+        <h2 id="t-person">{{ site.person.displayName }}</h2>
+        <p class="lead">Ingeniero electromecánico con más de 15 años de experiencia industrial en mantenimiento, confiabilidad, gestión de activos y liderazgo de equipos. Consultor ambiental matriculado en la provincia de San Juan, con formación en huella de carbono en la Facultad de Ingeniería y docencia superior vinculada a energías renovables. Creador de la metodología CSPM de segunda vida fotovoltaica.</p>
+      </div>
+    </div>
+    <ul class="facts mt-6">
+      {%- for c in site.person.credentials %}
+      <li><strong>{{ c.title }}</strong>{{ c.detail }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container split split--even">
+    <div>
+      <p class="eyebrow">Modelo de equipo</p>
+      <h2>Dirección técnica + especialistas por proyecto</h2>
+      <p class="lead">CSPM no simula una estructura que no tiene. Cada proyecto tiene un responsable técnico identificable y, según el alcance, se incorporan profesionales especialistas de forma progresiva.</p>
+    </div>
+    <div>
+      <ul class="check-list">
+        <li>Un interlocutor técnico único durante todo el proyecto.</li>
+        <li>Estructura de costos proporcional al alcance.</li>
+        <li>Especialistas incorporados solo cuando el proyecto lo requiere, con roles explícitos en la propuesta.</li>
+        <li>Coordinación con transportistas, operadores, laboratorios y verificadores habilitados cuando corresponde.</li>
+      </ul>
+      <div class="callout mt-5"><p><strong>Lo que CSPM no es:</strong> organismo certificador ni verificador acreditado, ni operador habilitado de transporte, tratamiento o reciclaje de residuos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container--narrow">
+    <p class="eyebrow">Historia</p>
+    <h2>De la segunda vida solar a la ingeniería ambiental integral</h2>
+    <p>CSPM significa <strong>Circular Solar Process Management</strong>. Nació en 2020 a partir de un problema concreto: módulos fotovoltaicos con valor técnico residual que se descartaban sin diagnóstico. La metodología desarrollada para resolverlo —medir, clasificar, documentar y decidir con evidencia— resultó aplicable a un campo mucho más amplio.</p>
+    <p>Hoy CSPM evoluciona hacia una empresa integral de ingeniería ambiental e industrial. La economía circular sigue siendo una unidad de negocio central, junto con la consultoría ambiental, la huella de carbono e hídrica y la ingeniería de procesos.</p>
+    <p><a class="link-arrow" href="/proyectos/">Ver antecedentes</a></p>
+  </div>
+</section>
+
+{{ site | ldPerson | safe }}
+{%- set cta = {} %}
+{% include "partials/cta-band.njk" %}

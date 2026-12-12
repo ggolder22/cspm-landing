@@ -1,0 +1,47 @@
+---
+layout: layouts/page.njk
+eyebrow: Herramientas
+scripts: ["/js/calc.js", "/js/tools.js"]
+---
+{%- set tool = tools | bySlug(toolSlug) -%}
+{%- set svc = serviceIndex[tool.service] -%}
+<section class="section section--white">
+  <div class="container">
+    <div class="callout mb-6"><p><strong>Herramienta ilustrativa.</strong> Calcula con los datos y supuestos que ingresás vos; no contiene factores de emisión ni datos de referencia validados y sus resultados <strong>no son verificados</strong>. Sirve para dimensionar escenarios, no para reportar. Los datos no se envían a ningún servidor.</p></div>
+    <form class="tool" data-tool="{{ toolSlug }}" novalidate>
+      <div class="tool__inputs">
+        {{ content | safe }}
+      </div>
+      <aside class="tool__results" aria-labelledby="res-title">
+        <span class="tool__badge">Estimación ilustrativa</span>
+        <h2 id="res-title">Resultado</h2>
+        <div data-results aria-live="polite"><p>Completá los datos para ver el resultado.</p></div>
+        <div class="mt-5">
+          <a class="btn btn--light" data-cta href="/contacto/?servicio={{ tool.service }}#formulario">Solicitar evaluación profesional</a>
+          <p class="mt-4" style="font-size:var(--fs-xs)">El botón precarga un resumen de este escenario en el formulario. Vos decidís si lo enviás.</p>
+        </div>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-metodo">
+  <div class="container split split--even">
+    <div>
+      <p class="eyebrow">Método</p>
+      <h2 id="t-metodo" style="font-size:var(--fs-xl)">Fórmulas</h2>
+      <pre class="formula">{{ formula }}</pre>
+    </div>
+    <div>
+      <p class="eyebrow">Supuestos y límites</p>
+      <h2 style="font-size:var(--fs-xl)">Qué tener en cuenta</h2>
+      <ul class="check-list">{% for a in assumptions %}<li>{{ a }}</li>{% endfor %}</ul>
+      {%- if svc %}<p>Para un resultado con datos trazables: <a href="{{ svc.url }}">{{ svc.name }}</a>.</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="cspm-services">{{ serviceIndex | dump | safe }}</script>
+{{ tool | ldTool(site, page.url) | safe }}
+{%- set cta = { title: "Pasá de la estimación a un estudio profesional", text: "Con datos trazables, factores documentados y alcance definido.", label: "Solicitar evaluación profesional", servicio: tool.service } %}
+{% include "partials/cta-band.njk" %}

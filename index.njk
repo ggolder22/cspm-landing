@@ -1,0 +1,243 @@
+---
+layout: layouts/base.njk
+title: Inicio
+seoTitle: "CSPM | Ingeniería ambiental e industrial en San Juan"
+description: "Ingeniería ambiental e industrial en San Juan: gestión ambiental, huella de carbono e hídrica, economía circular, eficiencia energética y Environmental BIM."
+scripts: ["/js/contact-validate.js", "/js/contact.js"]
+---
+{%- from "partials/icons.njk" import icon -%}
+{%- set homeFaqs = faqs | whereEq("home", true) -%}
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <p class="eyebrow">Ingeniería Ambiental e Industrial</p>
+      <h1>Transformamos la gestión ambiental en valor empresarial.</h1>
+      <p class="lead">Integramos ingeniería, huella de carbono, huella hídrica, economía circular y optimización de procesos para mejorar el desempeño ambiental y económico de las organizaciones.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="/contacto/#formulario">Solicitar reunión técnica {{ icon("arrow") }}</a>
+        <a class="btn btn--ghost-light" href="/soluciones/">Conocer nuestras soluciones</a>
+      </div>
+      <ul class="hero__trust">
+        <li>Ing. electromecánico · Mat. prof. 5193</li>
+        <li>Consultor ambiental matriculado en San Juan</li>
+        <li>+15 años de experiencia industrial</li>
+      </ul>
+    </div>
+    <div class="hero__panel">
+      <h2>Unidades de negocio</h2>
+      <ul class="hero__units">
+        {%- for u in units %}
+        <li><a href="/soluciones/{{ u.slug }}/"><strong>{{ u.code }}<span>{{ u.short | truncate(70) }}</span></strong><span aria-hidden="true">→</span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 1. Credenciales -->
+<section class="section section--white" aria-labelledby="t-cred">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Dirección técnica</p>
+      <h2 id="t-cred">Ingeniería con responsable identificable</h2>
+      <p class="lead">Cada trabajo de CSPM está dirigido por el <strong>{{ site.person.displayName }}</strong>, ingeniero electromecánico y consultor ambiental matriculado en San Juan, con más de 15 años de experiencia en la industria.</p>
+      <p>La experiencia en mantenimiento, confiabilidad y gestión de activos es la base del enfoque: un impacto ambiental es casi siempre también una ineficiencia operativa. Según el alcance, CSPM incorpora profesionales especialistas para cada proyecto.</p>
+      <a class="link-arrow" href="/nosotros/">Conocer el perfil completo</a>
+    </div>
+    <ul class="facts">
+      {%- for c in site.person.credentials | batch(6) | first %}
+      <li><strong>{{ c.title }}</strong>{{ c.detail }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Problemas -->
+<section class="section" aria-labelledby="t-prob">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Problemas que resolvemos</p>
+      <h2 id="t-prob">Cuando lo ambiental empieza a costar dinero, contratos o reputación</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><p class="card__code">Requisitos de clientes</p><h3>Te piden la huella de carbono y no hay datos</h3><p>Mandantes, operadoras mineras o compradores externos exigen información ambiental que la organización no sabe producir.</p><a class="link-arrow" href="/servicios/inventario-huella-de-carbono/">Inventario de huella de carbono</a></div>
+      <div class="card"><p class="card__code">Gestión</p><h3>Nadie tiene a cargo la función ambiental</h3><p>Registros dispersos, residuos sin trazabilidad y vencimientos que se descubren tarde.</p><a class="link-arrow" href="/servicios/departamento-ambiental-externo/">Departamento ambiental externo</a></div>
+      <div class="card"><p class="card__code">Diagnóstico</p><h3>No sabés dónde estás parado</h3><p>Sin una foto completa de riesgos, consumos y oportunidades, cada decisión ambiental es a ciegas.</p><a class="link-arrow" href="/servicios/diagnostico-ambiental-360/">Diagnóstico ambiental 360°</a></div>
+      <div class="card"><p class="card__code">Obras</p><h3>La obra se diseña sin mirar su impacto</h3><p>Materiales, agua y residuos se definen en la ingeniería, cuando nadie los está midiendo.</p><a class="link-arrow" href="/environmental-bim/">Environmental BIM</a></div>
+      <div class="card"><p class="card__code">Operación</p><h3>Energía y procesos con pérdidas ocultas</h3><p>Consumos sin medir, fallas repetitivas y desperdicios que son a la vez costo e impacto.</p><a class="link-arrow" href="/soluciones/engineering/">CSPM Engineering</a></div>
+      <div class="card"><p class="card__code">Activos</p><h3>Paneles, baterías y luminarias acumulados</h3><p>Activos retirados sin diagnóstico técnico ni destino documentado.</p><a class="link-arrow" href="/soluciones/circular/">CSPM Circular</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Unidades -->
+<section class="section section--white" aria-labelledby="t-units">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Soluciones</p>
+      <h2 id="t-units">Cuatro unidades de negocio, un mismo criterio de ingeniería</h2>
+      <p class="lead">No nos limitamos a medir impactos ambientales: trabajamos para prevenirlos, reducirlos y optimizarlos desde las primeras etapas de ingeniería.</p>
+    </div>
+    <div class="grid-4">
+      {%- for u in units %}
+      <article class="card card--link unit-card" data-unit="{{ u.slug }}">
+        <div class="card__icon">{{ icon(u.icon) }}</div>
+        <p class="card__code">{{ u.code }}</p>
+        <h3><a class="stretched" href="/soluciones/{{ u.slug }}/" style="text-decoration:none;color:inherit">{{ u.short }}</a></h3>
+        <ul>
+          {%- for s in u.services | batch(4) | first %}<li>{{ s.name }}</li>{% endfor %}
+        </ul>
+        <span class="link-arrow">Ver {{ u.name }}</span>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Environmental BIM -->
+<section class="section section--dark" aria-labelledby="t-bim">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Servicio estratégico · Environmental BIM</p>
+      <h2 id="t-bim">“El mejor momento para reducir el impacto ambiental de una obra es antes de construirla.”</h2>
+      <p class="lead">Agregamos una capa de análisis ambiental sobre la ingeniería que ya existe: modelos BIM, planos, cómputos métricos y especificaciones. Carbono incorporado, agua, energía y residuos se evalúan cuando todavía es barato cambiar.</p>
+      <div class="btn-row mt-5">
+        <a class="btn btn--light" href="/environmental-bim/">Conocer la metodología</a>
+        <a class="btn btn--ghost-light" href="/contacto/?servicio=piloto-environmental-bim#formulario">Solicitar proyecto piloto</a>
+      </div>
+      <p class="mt-5" style="font-size:var(--fs-sm)">Metodología de servicios de ingeniería en desarrollo y validación comercial. No es una dimensión BIM normalizada ni un software.</p>
+    </div>
+    <ul class="grid-2" style="list-style:none;padding:0;margin:0">
+      {%- for p in bim.pillars %}
+      <li class="card card--dark"><p class="card__code">{{ loop.index }}</p><h3 style="font-size:1.05rem">{{ p.name }}</h3><p style="font-size:var(--fs-sm)">{{ p.desc }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- 5. Sectores -->
+<section class="section" aria-labelledby="t-sect">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Industrias</p>
+      <h2 id="t-sect">Soluciones por sector</h2>
+      <p class="lead">Cada sector tiene problemas, exigencias y oportunidades distintas. Elegí el tuyo.</p>
+    </div>
+    <ul class="chips">
+      {%- for s in sectors %}<li><a class="chip" href="/industrias/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- 6. Metodología -->
+<section class="section section--white" aria-labelledby="t-met">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Metodología CSPM</p>
+      <h2 id="t-met">Del dato al resultado, con supuestos a la vista</h2>
+    </div>
+    <ol class="steps steps--grid">
+      <li><h3>Reunión técnica</h3><p>Entendemos la necesidad, el contexto y la información disponible. Sin costo.</p></li>
+      <li><h3>Propuesta cerrada</h3><p>Alcance, entregables, plazo y honorarios definidos antes de empezar.</p></li>
+      <li><h3>Relevamiento y datos</h3><p>Datos de actividad trazables; cada supuesto y cada factor con su fuente.</p></li>
+      <li><h3>Análisis</h3><p>Cálculo, puntos críticos y alternativas comparadas en lo técnico, ambiental y económico.</p></li>
+      <li><h3>Recomendaciones</h3><p>Medidas priorizadas por impacto, costo y factibilidad.</p></li>
+      <li><h3>Seguimiento</h3><p>Indicadores para pasar de lo estimado a lo medido.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. Beneficios -->
+<section class="section" aria-labelledby="t-ben">
+  <div class="container split split--even">
+    <div>
+      <p class="eyebrow">Beneficios para las organizaciones</p>
+      <h2 id="t-ben">Lo ambiental como herramienta de gestión, no como trámite</h2>
+      <p class="lead">Un buen trabajo ambiental ordena la información, reduce riesgos y suele revelar ineficiencias con costo económico.</p>
+    </div>
+    <ul class="check-list">
+      <li>Respuesta sólida a requisitos de clientes, mandantes y financiadores.</li>
+      <li>Riesgos ambientales identificados antes de que se conviertan en costos.</li>
+      <li>Ahorros potenciales en energía, agua, materiales y residuos.</li>
+      <li>Información trazable para reportes ESG y licitaciones.</li>
+      <li>Decisiones de diseño con datos, cuando cambiar todavía es barato.</li>
+      <li>Un responsable técnico identificable y matriculado.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Proyectos -->
+<section class="section section--white" aria-labelledby="t-proy">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Proyectos y antecedentes</p>
+      <h2 id="t-proy">Origen: una metodología propia de segunda vida fotovoltaica</h2>
+      <p>CSPM nació en 2020 de un problema detectado en campo: módulos fotovoltaicos con valor técnico residual que se descartaban sin diagnóstico. Entre 2021 y 2022 se desarrolló una metodología de diagnóstico, clasificación A/B/C y trazabilidad, que en 2023 se aplicó a los primeros lotes y en 2024 se registró ante la Dirección Nacional del Derecho de Autor (DNDA).</p>
+      <p>Esa misma lógica —medir, documentar, decidir con evidencia— es la que hoy aplicamos a la ingeniería ambiental e industrial.</p>
+      <a class="link-arrow" href="/proyectos/">Ver antecedentes</a>
+    </div>
+    <ol class="steps">
+      <li><h3>2020 · El problema</h3><p>Módulos descartados sin evaluar su valor técnico residual.</p></li>
+      <li><h3>2021–2022 · La metodología</h3><p>Protocolos de diagnóstico, criterios A/B/C y trazabilidad.</p></li>
+      <li><h3>2023 · Primeros lotes</h3><p>Aplicación de la metodología en campo.</p></li>
+      <li><h3>2024 · Registro DNDA</h3><p>Metodología y sistema registrados como obra intelectual.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 9. Herramientas -->
+<section class="section" aria-labelledby="t-tools">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Herramientas de evaluación</p>
+      <h2 id="t-tools">Dimensioná tu oportunidad antes de hablar con nosotros</h2>
+      <p class="lead">Simuladores de escenarios ilustrativos: calculan con tus datos y tus supuestos, muestran las fórmulas y no reemplazan un estudio profesional.</p>
+    </div>
+    <div class="grid-3">
+      {%- for t in tools | batch(3) | first %}
+      <article class="card card--link">
+        <div class="card__icon">{{ icon("calc") }}</div>
+        <p class="card__code">{{ t.kind }} · {{ t.minutes }} min</p>
+        <h3><a class="stretched" href="/herramientas/{{ t.slug }}/" style="text-decoration:none;color:inherit">{{ t.name }}</a></h3>
+        <p>{{ t.short }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="mt-5"><a class="link-arrow" href="/herramientas/">Ver las {{ tools.length }} herramientas</a></p>
+  </div>
+</section>
+
+<!-- 10. FAQ -->
+<section class="section section--white" aria-labelledby="t-faq">
+  <div class="container container--narrow">
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2 id="t-faq">Respuestas directas</h2>
+    <div class="faq">
+      {%- for f in homeFaqs %}
+      <details><summary>{{ f.q }}</summary><div class="faq__a"><p>{{ f.a }}</p></div></details>
+      {%- endfor %}
+    </div>
+    <p class="mt-5"><a class="link-arrow" href="/preguntas-frecuentes/">Todas las preguntas</a></p>
+  </div>
+</section>
+
+<!-- 11. Contacto -->
+<section class="section" id="contacto" aria-labelledby="t-contact">
+  <div class="container split split--wide-right">
+    <div>
+      <p class="eyebrow">Contacto comercial</p>
+      <h2 id="t-contact">Solicitá una reunión técnica</h2>
+      <p class="lead">Contanos qué necesitás. Respondemos para coordinar una primera conversación, sin costo, en la que definimos si hay un alcance de trabajo posible.</p>
+      <ul class="check-list">
+        <li>Propuesta con alcance, entregables, plazo y honorarios.</li>
+        <li>Sin compromiso hasta aprobar la propuesta.</li>
+        <li>Confidencialidad sobre la información compartida.</li>
+      </ul>
+      <p><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a><br><a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phone }}</a></p>
+    </div>
+    <div class="form-card">
+      {% include "partials/contact-form.njk" %}
+    </div>
+  </div>
+</section>

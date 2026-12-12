@@ -1,0 +1,27 @@
+---
+layout: layouts/page.njk
+title: Industrias
+heading: Soluciones ambientales por sector
+seoTitle: "Industrias: minería, construcción, energía, agroindustria y más — CSPM"
+description: "Ingeniería y gestión ambiental para minería, proveedores mineros, construcción, industria, energía, parques fotovoltaicos, agroindustria, bodegas, logística, salud, organismos públicos y servicios."
+lead: "Cada sector tiene exigencias, problemas y oportunidades distintas. Estas son las situaciones más frecuentes y cómo las abordamos."
+eyebrow: Industrias
+breadcrumbs:
+  - { label: "Industrias", url: "/industrias/" }
+---
+<section class="section section--white">
+  <div class="container">
+    <div class="grid-3">
+      {%- for s in sectors %}
+      <article class="card card--link">
+        <p class="card__code">{{ s.units | length }} unidades · {{ s.products | length }} servicios</p>
+        <h2 style="font-size:var(--fs-lg)"><a class="stretched" href="/industrias/{{ s.slug }}/" style="text-decoration:none;color:inherit">{{ s.name }}</a></h2>
+        <p>{{ s.problems[0] }}</p>
+        <span class="link-arrow">{{ s.cta }}</span>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- set cta = { title: "¿Tu sector no está en la lista?", text: "Los métodos se adaptan a cualquier organización con impactos ambientales y operativos. Contanos tu caso.", label: "Solicitar reunión técnica", sector: "otro" } %}
+{% include "partials/cta-band.njk" %}

@@ -1,0 +1,79 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: products
+  size: 1
+  addAllPagesToCollections: true
+  alias: prod
+permalink: "/servicios/{{ prod.slug }}/"
+eleventyComputed:
+  title: "{{ prod.name }}"
+  eyebrow: "Servicio prioritario"
+  seoTitle: "{{ prod.seoTitle }}"
+  description: "{{ prod.description }}"
+  lead: "{{ prod.summary }}"
+  breadcrumbs:
+    - { label: "Servicios", url: "/servicios/" }
+    - { label: "{{ prod.name }}", url: "/servicios/{{ prod.slug }}/" }
+  heroCta: { label: "{{ prod.cta }}", url: "/contacto/?servicio={{ prod.slug }}#formulario" }
+---
+{%- set unit = units | bySlug(prod.unit) -%}
+{%- set relSectors = sectors | bySlugs(prod.sectors) -%}
+<section class="section section--white">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Problema del cliente</p>
+      <h2>Cuándo conviene este servicio</h2>
+      <p class="lead">{{ prod.problem }}</p>
+      <p class="mt-5"><strong>Unidad responsable:</strong> <a href="/soluciones/{{ unit.slug }}/">{{ unit.code }}</a></p>
+    </div>
+    <div class="card">
+      <p class="card__code">Beneficios</p>
+      <ul class="check-list">{% for b in prod.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      <p class="eyebrow">Alcance</p>
+      <h2 style="font-size:var(--fs-xl)">Qué incluye</h2>
+      <ol class="num-list">{% for s in prod.scope %}<li>{{ s }}</li>{% endfor %}</ol>
+      <p class="muted" style="font-size:var(--fs-sm)">El alcance final se ajusta a cada organización y se fija en la propuesta.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Entregables</p>
+      <h2 style="font-size:var(--fs-xl)">Qué recibís</h2>
+      <ul class="check-list">{% for d in prod.deliverables %}<li>{{ d }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container grid-2">
+    <div>
+      <p class="eyebrow">Información necesaria</p>
+      <h2 style="font-size:var(--fs-xl)">Qué conviene tener a mano</h2>
+      <ul class="check-list">{% for i in prod.inputs %}<li>{{ i }}</li>{% endfor %}</ul>
+      <p class="muted" style="font-size:var(--fs-sm)">Si falta información, la relevamos o la estimamos con supuestos explícitos.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Proceso de contratación</p>
+      <h2 style="font-size:var(--fs-xl)">Cómo se contrata</h2>
+      <ol class="steps">{% for s in prod.process %}<li><h3>{{ s }}</h3></li>{% endfor %}</ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <p class="eyebrow">Sectores donde aplica</p>
+    <ul class="chips">{% for s in relSectors %}<li><a class="chip" href="/industrias/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul>
+  </div>
+</section>
+
+{{ prod | ldProduct(site, page.url, unit.code) | safe }}
+
+{%- set cta = { title: prod.cta, text: "Los honorarios se definen según alcance, después de una reunión técnica inicial sin costo.", label: prod.cta, servicio: prod.slug } %}
+{% include "partials/cta-band.njk" %}

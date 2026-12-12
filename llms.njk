@@ -1,0 +1,36 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# CSPM — Ingeniería Ambiental e Industrial
+
+> CSPM (Circular Solar Process Management) es una empresa de ingeniería ambiental e industrial con base en San Juan, Argentina. Integra consultoría y gestión ambiental, huella de carbono e hídrica, economía circular e ingeniería de procesos. Dirección técnica: {{ site.person.displayName }}, ingeniero electromecánico (matrícula profesional 5193) y consultor ambiental matriculado en San Juan.
+
+Aclaraciones importantes:
+- CSPM no es organismo certificador ni verificador acreditado. Elabora inventarios y estudios con referencia en GHG Protocol e ISO 14064-1, 14067, 14046, 14040/14044.
+- CSPM no es operador de transporte, tratamiento ni reciclaje de residuos; coordina con operadores habilitados.
+- Environmental BIM es una metodología de servicio en desarrollo y validación comercial, no una dimensión BIM normalizada ni un software.
+- Las herramientas del sitio son simuladores ilustrativos sin factores precargados.
+- Contacto: {{ site.contact.email }} · {{ site.url }}/contacto/
+
+## Unidades de negocio
+{%- for u in units %}
+- [{{ u.code }}]({{ site.url }}/soluciones/{{ u.slug }}/): {{ u.short }}
+{%- endfor %}
+
+## Servicios prioritarios
+{%- for p in products %}
+- [{{ p.name }}]({{ site.url }}/servicios/{{ p.slug }}/): {{ p.summary }}
+{%- endfor %}
+- [Environmental BIM]({{ site.url }}/environmental-bim/): análisis ambiental sobre modelos BIM, planos y cómputos de obras, antes de construir.
+
+## Industrias
+{%- for s in sectors %}
+- [{{ s.name }}]({{ site.url }}/industrias/{{ s.slug }}/)
+{%- endfor %}
+
+## Más
+- [Nosotros]({{ site.url }}/nosotros/)
+- [Antecedentes]({{ site.url }}/proyectos/)
+- [Preguntas frecuentes]({{ site.url }}/preguntas-frecuentes/)
+- [Recursos y referencias]({{ site.url }}/recursos/)

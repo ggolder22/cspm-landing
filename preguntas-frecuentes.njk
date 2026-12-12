@@ -1,0 +1,25 @@
+---
+layout: layouts/page.njk
+permalink: /preguntas-frecuentes/
+title: Preguntas frecuentes
+seoTitle: "Preguntas frecuentes sobre CSPM, huella de carbono y Environmental BIM"
+description: "Respuestas directas sobre los servicios de CSPM, la huella de carbono, Environmental BIM, la segunda vida de paneles solares, residuos y cómo empezar."
+lead: "Respuestas directas sobre qué hacemos, qué no hacemos y cómo trabajamos."
+eyebrow: Recursos
+breadcrumbs:
+  - { label: "Recursos", url: "/recursos/" }
+  - { label: "Preguntas frecuentes", url: "/preguntas-frecuentes/" }
+---
+<section class="section section--white">
+  <div class="container container--narrow">
+    <div class="faq">
+      {%- for f in faqs %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><div class="faq__a"><p>{{ f.a }}</p></div></details>
+      {%- endfor %}
+    </div>
+    <p class="updated mt-6">Actualizado: <time datetime="{{ site.updated }}">{{ site.updated | fechaES }}</time> · Revisado por {{ site.person.displayName }}</p>
+  </div>
+</section>
+{{ faqs | ldFaq | safe }}
+{%- set cta = { title: "¿Tu pregunta no está acá?", label: "Escribinos" } %}
+{% include "partials/cta-band.njk" %}

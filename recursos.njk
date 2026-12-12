@@ -1,0 +1,78 @@
+---
+layout: layouts/page.njk
+permalink: /recursos/
+title: Recursos
+heading: Recursos técnicos
+seoTitle: "Recursos: artículos, referencias metodológicas y glosario ambiental — CSPM"
+description: "Artículos técnicos, referencias metodológicas (GHG Protocol, ISO 14064, 14067, 14046, 14040/44, GRI) y glosario de términos de ingeniería ambiental, huella de carbono y economía circular."
+lead: "Artículos firmados, referencias metodológicas verificables y un glosario para hablar el mismo idioma."
+eyebrow: Recursos
+breadcrumbs:
+  - { label: "Recursos", url: "/recursos/" }
+---
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Artículos</p>
+      <h2>Últimas publicaciones</h2>
+    </div>
+    <div class="grid-3">
+      {%- for post in collections.posts | batch(3) | first %}
+      <article class="card card--link">
+        <p class="card__code"><time datetime="{{ post.date | dateISO }}">{{ post.date | fechaES }}</time></p>
+        <h3><a class="stretched" href="{{ post.url }}" style="text-decoration:none;color:inherit">{{ post.data.title }}</a></h3>
+        <p>{{ post.data.excerpt | truncate(150) }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="mt-5"><a class="link-arrow" href="/blog/">Ver todos los artículos</a> · <a class="link-arrow" href="/preguntas-frecuentes/">Preguntas frecuentes</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-refs">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Referencias metodológicas</p>
+      <h2 id="t-refs">Normas y estándares que usamos como referencia</h2>
+      <p class="lead">Se aplican según el alcance de cada trabajo. Citarlas no implica certificación: la verificación independiente la realizan organismos acreditados.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Referencias metodológicas</caption>
+        <thead><tr><th scope="col">Referencia</th><th scope="col">Qué cubre</th><th scope="col">Dónde la usamos</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://ghgprotocol.org/corporate-standard" rel="noopener" target="_blank">GHG Protocol Corporate Standard</a></td><td>Contabilidad y reporte de emisiones de GEI de organizaciones (alcances 1 y 2)</td><td>Inventarios de huella de carbono</td></tr>
+          <tr><td><a href="https://ghgprotocol.org/corporate-value-chain-scope-3-standard" rel="noopener" target="_blank">GHG Protocol Scope 3 Standard</a></td><td>Emisiones de la cadena de valor</td><td>Alcance 3, proveedores</td></tr>
+          <tr><td><a href="https://www.iso.org/standard/66453.html" rel="noopener" target="_blank">ISO 14064-1</a></td><td>Cuantificación e informe de GEI a nivel organización</td><td>Inventarios de huella de carbono</td></tr>
+          <tr><td><a href="https://www.iso.org/standard/71206.html" rel="noopener" target="_blank">ISO 14067</a></td><td>Huella de carbono de productos</td><td>Productos, obras</td></tr>
+          <tr><td><a href="https://www.iso.org/standard/43263.html" rel="noopener" target="_blank">ISO 14046</a></td><td>Huella hídrica: principios, requisitos y directrices</td><td>Huella hídrica</td></tr>
+          <tr><td><a href="https://www.iso.org/standard/37456.html" rel="noopener" target="_blank">ISO 14040</a> / <a href="https://www.iso.org/standard/38498.html" rel="noopener" target="_blank">ISO 14044</a></td><td>Análisis de ciclo de vida: principios, marco, requisitos</td><td>ACV, Environmental BIM</td></tr>
+          <tr><td><a href="https://www.iso.org/standard/60857.html" rel="noopener" target="_blank">ISO 14001</a></td><td>Sistemas de gestión ambiental</td><td>Consulting, preparación para auditorías</td></tr>
+          <tr><td><a href="https://www.globalreporting.org/standards/" rel="noopener" target="_blank">Estándares GRI</a></td><td>Reporte de sostenibilidad (p. ej. GRI 303 Agua, GRI 305 Emisiones, GRI 306 Residuos)</td><td>Indicadores ESG</td></tr>
+          <tr><td>IEC 61215 / IEC 61730</td><td>Calificación de diseño y seguridad de módulos fotovoltaicos</td><td>Referencia técnica de la metodología de segunda vida</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" aria-labelledby="t-glos">
+  <div class="container container--narrow">
+    <p class="eyebrow">Glosario</p>
+    <h2 id="t-glos">Términos clave</h2>
+    <dl class="faq" style="border:0">
+      <dt><strong>Huella de carbono</strong></dt><dd class="faq__a">Suma de las emisiones de gases de efecto invernadero de una organización, producto u obra, expresada en toneladas de CO₂ equivalente (t CO₂e).</dd>
+      <dt><strong>Alcances 1, 2 y 3</strong></dt><dd class="faq__a">Clasificación del GHG Protocol: 1 = emisiones directas (combustibles propios); 2 = indirectas por energía comprada; 3 = otras indirectas de la cadena de valor.</dd>
+      <dt><strong>Factor de emisión</strong></dt><dd class="faq__a">Coeficiente que convierte un dato de actividad (kWh, litros, toneladas) en emisiones. Su fuente y año deben documentarse.</dd>
+      <dt><strong>Carbono incorporado</strong></dt><dd class="faq__a">Emisiones asociadas a la fabricación, transporte y construcción de los materiales de una obra, antes de su uso.</dd>
+      <dt><strong>Huella hídrica</strong></dt><dd class="faq__a">Evaluación de los impactos potenciales relacionados con el agua de un producto, proceso u organización (ISO 14046).</dd>
+      <dt><strong>Análisis de ciclo de vida (ACV)</strong></dt><dd class="faq__a">Método para evaluar los impactos ambientales de un producto a lo largo de sus etapas, según ISO 14040/14044.</dd>
+      <dt><strong>Línea base</strong></dt><dd class="faq__a">Situación de referencia contra la que se comparan escenarios o reducciones. Sin línea base no hay reducción medible.</dd>
+      <dt><strong>Emisiones evitadas</strong></dt><dd class="faq__a">Emisiones que no ocurren gracias a una acción respecto de un escenario de referencia. Se informan separadas del inventario, no se restan de él.</dd>
+      <dt><strong>Segunda vida</strong></dt><dd class="faq__a">Reúso de un activo en una nueva aplicación tras verificar técnicamente que es seguro y conserva capacidad útil.</dd>
+      <dt><strong>Logística inversa</strong></dt><dd class="faq__a">Circuito de retiro, acopio y destino de productos y materiales desde el usuario hacia su recuperación o disposición.</dd>
+    </dl>
+  </div>
+</section>
+{%- set cta = {} %}
+{% include "partials/cta-band.njk" %}

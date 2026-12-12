@@ -1,0 +1,38 @@
+---
+layout: layouts/tool.njk
+permalink: /herramientas/simulador-hidrico/
+toolSlug: simulador-hidrico
+title: Simulador de escenarios de consumo hídrico
+seoTitle: "Simulador de consumo de agua y escenarios de reducción — CSPM"
+description: "Simulá el consumo de agua por uso y el efecto combinado de medidas de eficiencia y reúso sobre la demanda de agua nueva. Herramienta ilustrativa."
+lead: "Estimá cuánta agua nueva dejarías de usar combinando medidas de eficiencia y reúso por cada uso."
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+  - { label: "Simulador hídrico", url: "/herramientas/simulador-hidrico/" }
+columns:
+  - { key: uso, label: "Uso del agua", type: text, placeholder: "Ej. lavado de equipos" }
+  - { key: consumo, label: "Consumo actual", type: number, unit: "m³ por período" }
+  - { key: reduccion, label: "Eficiencia", type: number, unit: "% menos demanda", max: 100 }
+  - { key: reuso, label: "Reúso", type: number, unit: "% de la demanda cubierta con agua reusada", max: 100 }
+rows:
+  - { uso: "Proceso" }
+  - { uso: "Limpieza" }
+  - { uso: "Riego" }
+  - { uso: "Sanitarios y comedor" }
+formula: |
+  Demanda tras eficiencia   D = Q × (1 − r)
+  Agua reusada              U = D × u
+  Agua nueva                N = D − U
+  Reducción de agua nueva   Σ Q − Σ N
+
+  Q = consumo actual (m³) · r = eficiencia · u = fracción de reúso
+assumptions:
+  - "Primero se aplica la eficiencia (menos demanda) y luego el reúso sobre la demanda restante; así ambos efectos no se cuentan dos veces."
+  - "El reúso supone que existe agua de calidad adecuada para ese uso; su factibilidad técnica y sanitaria debe evaluarse."
+  - "No considera pérdidas, evaporación ni la calidad del agua de origen."
+  - "No es una huella hídrica según ISO 14046: es un balance simple de volúmenes."
+---
+{%- from "partials/tool-table.njk" import toolTable -%}
+<h2 style="font-size:var(--fs-lg)">Usos del agua</h2>
+<p class="muted" style="font-size:var(--fs-sm)">Usá el mismo período (mes o año) en todas las filas.</p>
+{{ toolTable("t-agua", columns, rows, "Usos del agua y medidas") }}

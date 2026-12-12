@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none" role="img" aria-label="CSPM">
+  <g transform="translate(2 4)">
+    <path d="M20 6C12.3 6 6 12.3 6 20s6.3 14 14 14 14-6.3 14-14" stroke="#2D4A27" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M34 20l-3-5-3 5" stroke="#2D4A27" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 20q4-8 10-4" stroke="#4A6741" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <ellipse cx="23" cy="24" rx="5" ry="6" fill="#4A6741" transform="rotate(-20 23 24)" opacity=".85"/>
+    <path d="M23 28q-2-4 0-8" stroke="#E8E4D0" stroke-width="1" stroke-linecap="round"/>
+  </g>
+  <text x="50" y="25" font-family="'DM Mono', ui-monospace, monospace" font-size="20" font-weight="500" letter-spacing="1" fill="#2D4A27">CSPM</text>
+  <text x="50" y="40" font-family="'DM Sans', system-ui, sans-serif" font-size="9" letter-spacing="1.2" fill="#4F5A55">INGENIERÍA AMBIENTAL E INDUSTRIAL</text>
+</svg>

@@ -1,0 +1,42 @@
+---
+layout: layouts/tool.njk
+permalink: /herramientas/comparador-alternativas-constructivas/
+toolSlug: comparador-alternativas-constructivas
+title: Comparador ambiental de alternativas constructivas
+seoTitle: "Comparador de carbono incorporado entre alternativas constructivas — CSPM"
+description: "Compará dos alternativas constructivas por carbono incorporado y agua a partir de cantidades de materiales y factores que vos definís. Herramienta ilustrativa."
+lead: "Compará dos alternativas por carbono incorporado y agua, con cantidades de tu cómputo y factores de fuente conocida."
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+  - { label: "Comparador de alternativas", url: "/herramientas/comparador-alternativas-constructivas/" }
+columns:
+  - { key: material, label: "Material o partida", type: text, placeholder: "Ej. hormigón H-30" }
+  - { key: cantidad, label: "Cantidad", type: number }
+  - { key: unidad, label: "Unidad", type: text, placeholder: "m³, t, m²…" }
+  - { key: fc, label: "Factor de carbono", type: number, unit: "kg CO₂e/unidad" }
+  - { key: fa, label: "Factor de agua", type: number, unit: "L/unidad (opcional)" }
+rowsA:
+  - { material: "" }
+  - { material: "" }
+rowsB:
+  - { material: "" }
+  - { material: "" }
+formula: |
+  Carbono de la alternativa   C = Σ (cantidadᵢ × FCᵢ)      [kg CO₂e]
+  Agua de la alternativa      W = Σ (cantidadᵢ × FAᵢ)      [L]
+  Diferencia                  C_B − C_A  y  (C_B − C_A) ÷ C_A
+assumptions:
+  - "Ambas alternativas deben cumplir la misma función, con el mismo alcance y vida útil (misma unidad funcional)."
+  - "Usá factores de la misma fuente y del mismo alcance de ciclo de vida para las dos alternativas (por ejemplo, de la cuna a la puerta de fábrica)."
+  - "No incluye transporte, montaje, uso ni fin de vida, salvo que los cargues como partidas."
+  - "Una diferencia pequeña puede estar dentro de la incertidumbre de los factores."
+  - "Es una versión simplificada del paso 7 de la metodología Environmental BIM."
+---
+{%- from "partials/tool-table.njk" import toolTable -%}
+<h2 style="font-size:var(--fs-lg)">Alternativa A</h2>
+{{ toolTable("t-alt-a", columns, rowsA, "Materiales de la alternativa A") }}
+<h2 class="mt-6" style="font-size:var(--fs-lg)">Alternativa B</h2>
+{{ toolTable("t-alt-b", columns, rowsB, "Materiales de la alternativa B") }}
+<div class="field mt-6">
+  <label class="field--check" for="mismaFuncion"><input id="mismaFuncion" name="mismaFuncion" type="checkbox"><span>Confirmo que ambas alternativas cumplen la misma función, con el mismo alcance y vida útil.</span></label>
+</div>

@@ -1,0 +1,32 @@
+---
+layout: layouts/page.njk
+title: Herramientas
+heading: Herramientas de evaluación ambiental
+seoTitle: "Herramientas y simuladores ambientales — CSPM"
+description: "Autodiagnóstico ambiental, evaluador de oportunidades y simuladores de escenarios de carbono, agua, eficiencia energética, recuperación de materiales y alternativas constructivas."
+lead: "Simuladores de escenarios para dimensionar oportunidades con tus propios datos. Muestran fórmulas y supuestos, y no reemplazan un estudio profesional."
+eyebrow: Herramientas
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="section section--white">
+  <div class="container">
+    <div class="grid-3">
+      {%- for t in tools %}
+      <article class="card card--link">
+        <div class="card__icon">{{ icon("calc") }}</div>
+        <p class="card__code">{{ t.kind }} · {{ t.minutes }} min</p>
+        <h2 style="font-size:var(--fs-lg)"><a class="stretched" href="/herramientas/{{ t.slug }}/" style="text-decoration:none;color:inherit">{{ t.name }}</a></h2>
+        <p>{{ t.short }}</p>
+        <span class="link-arrow">Abrir</span>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="callout mt-7">
+      <p><strong>Cómo leer los resultados.</strong> Todas las herramientas son <strong>ilustrativas</strong>: calculan con los datos y factores que ingresás, sin bases de factores de emisión precargadas ni verificación. Diferencian siempre la línea base del escenario, combinan medidas sin sumarlas dos veces y avisan cuando un dato puede estar duplicado. Los datos no salen de tu navegador salvo que decidas enviarlos en el formulario de contacto.</p>
+    </div>
+  </div>
+</section>
+{%- set cta = { title: "¿Necesitás un resultado reportable?", text: "Un inventario o evaluación profesional define límites, controla la calidad de los datos y documenta factores y supuestos.", label: "Solicitar evaluación profesional" } %}
+{% include "partials/cta-band.njk" %}

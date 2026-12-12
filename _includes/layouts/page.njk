@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+---
+<section class="page-hero">
+  <div class="container">
+    {% include "partials/breadcrumbs.njk" %}
+    {%- if heroCode %}<p class="page-hero__unit">{{ heroCode }}</p>{% elif eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h1>{{ heading or title }}</h1>
+    <p class="lead">{{ lead or description }}</p>
+    {%- if heroCta %}
+    <div class="btn-row">
+      <a class="btn btn--light" href="{{ heroCta.url }}">{{ heroCta.label }}</a>
+      {%- if heroCta2 %}<a class="btn btn--ghost-light" href="{{ heroCta2.url }}">{{ heroCta2.label }}</a>{% endif %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{{ content | safe }}

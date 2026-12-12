@@ -1,0 +1,26 @@
+---
+layout: layouts/tool.njk
+permalink: /herramientas/evaluador-de-oportunidades/
+toolSlug: evaluador-de-oportunidades
+title: Evaluador preliminar de oportunidades
+seoTitle: "Evaluador de oportunidades ambientales para empresas — CSPM"
+description: "Marcá las situaciones que vive tu organización y obtené una lista priorizada de oportunidades y servicios ambientales a considerar."
+lead: "Marcá las situaciones que aplican a tu organización y obtené las oportunidades a priorizar."
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+  - { label: "Evaluador de oportunidades", url: "/herramientas/evaluador-de-oportunidades/" }
+formula: |
+  Cada situación marcada suma 1 coincidencia a los servicios que la abordan.
+  Los servicios se ordenan por cantidad de coincidencias.
+assumptions:
+  - "Es una orientación inicial basada en reglas simples, no una recomendación profesional."
+  - "No considera tamaño, presupuesto ni plazos de la organización."
+---
+<fieldset class="q-group">
+  <legend>¿Cuáles de estas situaciones aplican?</legend>
+  <ul style="list-style:none;padding:0;margin:0;display:grid;gap:.75rem">
+  {%- for s in oportunidades %}
+    <li><label class="field--check" style="display:flex"><input type="checkbox" value="{{ s.id }}" data-situation data-services="{{ s.services | join(' ') }}" data-text="{{ s.text }}"><span>{{ s.text }}</span></label></li>
+  {%- endfor %}
+  </ul>
+</fieldset>

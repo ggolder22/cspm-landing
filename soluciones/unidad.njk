@@ -1,0 +1,103 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: units
+  size: 1
+  addAllPagesToCollections: true
+  alias: unit
+permalink: "/soluciones/{{ unit.slug }}/"
+eleventyComputed:
+  title: "{{ unit.code }}"
+  heroCode: "{{ unit.code }}"
+  heading: "{{ unit.headline }}"
+  seoTitle: "{{ unit.seoTitle }}"
+  description: "{{ unit.description }}"
+  lead: "{{ unit.short }}"
+  breadcrumbs:
+    - { label: "Soluciones", url: "/soluciones/" }
+    - { label: "{{ unit.name }}", url: "/soluciones/{{ unit.slug }}/" }
+  heroCta: { label: "{{ unit.ctaLabel }}", url: "/contacto/?servicio={{ unit.slug }}#formulario" }
+---
+{%- set relProducts = products | bySlugs(unit.products) -%}
+{%- set relSectors = sectors | bySlugs(unit.sectors) -%}
+{%- set relTools = tools | bySlugs(unit.tools) -%}
+
+<section class="section section--white">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Problemas frecuentes</p>
+      <h2>¿Te pasa alguna de estas situaciones?</h2>
+      <ul class="dash-list">
+        {%- for p in unit.problems %}<li>{{ p }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="card">
+      <p class="card__code">Referencias y alcance</p>
+      <ul class="check-list" style="font-size:var(--fs-sm)">
+        {%- for r in unit.refs %}<li>{{ r }}</li>{% endfor %}
+      </ul>
+      {%- if unit.note %}<div class="callout"><p>{{ unit.note }}</p></div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Servicios</p>
+      <h2>Qué hacemos en {{ unit.code }}</h2>
+    </div>
+    <div class="grid-3">
+      {%- for s in unit.services %}
+      <div class="card"><h3>{{ s.name }}</h3><p>{{ s.desc }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if relProducts.length %}
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Servicios prioritarios</p>
+      <h2>Formatos de contratación definidos</h2>
+      <p class="lead">Alcance, entregables y proceso claros para empezar rápido.</p>
+    </div>
+    <div class="grid-2">
+      {%- for p in relProducts %}
+      <article class="card card--link">
+        <p class="card__code">Servicio</p>
+        <h3><a class="stretched" href="/servicios/{{ p.slug }}/" style="text-decoration:none;color:inherit">{{ p.name }}</a></h3>
+        <p>{{ p.summary }}</p>
+        <span class="link-arrow">Ver alcance y entregables</span>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <div class="container split split--even">
+    <div>
+      <p class="eyebrow">Sectores</p>
+      <h2>Dónde aplicamos {{ unit.name }}</h2>
+      <ul class="chips">
+        {%- for s in relSectors %}<li><a class="chip" href="/industrias/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {%- if relTools.length %}
+    <div>
+      <p class="eyebrow">Herramientas relacionadas</p>
+      <ul class="check-list">
+        {%- for t in relTools %}<li><a href="/herramientas/{{ t.slug }}/">{{ t.name }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{{ unit | ldUnit(site, page.url) | safe }}
+
+{%- set cta = { title: "¿Hablamos de tu caso?", label: unit.ctaLabel, servicio: unit.slug } %}
+{% include "partials/cta-band.njk" %}

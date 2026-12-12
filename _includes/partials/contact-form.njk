@@ -1,0 +1,89 @@
+{#- Formulario B2B. Envía a /api/contact (Vercel). Ver docs/FORMULARIOS.md -#}
+<form class="form" id="formulario" action="/api/contact" method="post" novalidate data-contact-form>
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for="f-nombre">Nombre y apellido</label>
+      <input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="120" aria-describedby="e-nombre">
+      <span class="field__error" id="e-nombre" aria-live="polite"></span>
+    </div>
+    <div class="field">
+      <label for="f-empresa">Empresa u organización</label>
+      <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required maxlength="160" aria-describedby="e-empresa">
+      <span class="field__error" id="e-empresa" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for="f-cargo">Cargo</label>
+      <input id="f-cargo" name="cargo" type="text" autocomplete="organization-title" required maxlength="120" aria-describedby="e-cargo">
+      <span class="field__error" id="e-cargo" aria-live="polite"></span>
+    </div>
+    <div class="field">
+      <label for="f-email">Correo electrónico corporativo</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="e-email">
+      <span class="field__error" id="e-email" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="form__row form__row--2">
+    <div class="field">
+      <label for="f-telefono">Teléfono <span class="opt">(opcional)</span></label>
+      <input id="f-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="40" aria-describedby="e-telefono">
+      <span class="field__error" id="e-telefono" aria-live="polite"></span>
+    </div>
+    <div class="field">
+      <label for="f-sector">Sector industrial</label>
+      <select id="f-sector" name="sector" required aria-describedby="e-sector">
+        <option value="">Seleccionar…</option>
+        {%- for s in sectors %}
+        <option value="{{ s.slug }}">{{ s.name }}</option>
+        {%- endfor %}
+        <option value="otro">Otro</option>
+      </select>
+      <span class="field__error" id="e-sector" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="field">
+    <label for="f-servicio">Servicio de interés</label>
+    <select id="f-servicio" name="servicio" required aria-describedby="e-servicio">
+      <option value="">Seleccionar…</option>
+      <optgroup label="Servicios prioritarios">
+        {%- for p in products %}
+        <option value="{{ p.slug }}">{{ p.name }}</option>
+        {%- endfor %}
+      </optgroup>
+      <optgroup label="Unidades de negocio">
+        {%- for u in units %}
+        <option value="{{ u.slug }}">{{ u.code }} — {{ u.short | truncate(60) }}</option>
+        {%- endfor %}
+        <option value="environmental-bim">Environmental BIM</option>
+      </optgroup>
+      <option value="no-se">Todavía no lo sé</option>
+    </select>
+    <span class="field__error" id="e-servicio" aria-live="polite"></span>
+  </div>
+  <div class="field">
+    <label for="f-mensaje">Descripción de la necesidad</label>
+    <textarea id="f-mensaje" name="mensaje" required minlength="20" maxlength="4000" aria-describedby="h-mensaje e-mensaje"></textarea>
+    <span class="field__hint" id="h-mensaje">Contexto, plazos, ubicación y la información disponible. No incluyas datos sensibles.</span>
+    <span class="field__error" id="e-mensaje" aria-live="polite"></span>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="f-website">No completar este campo</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <input type="hidden" name="ts" value="">
+  <input type="hidden" name="origen" value="{{ page.url }}">
+  <div class="field">
+    <label class="field--check" for="f-consentimiento">
+      <input id="f-consentimiento" name="consentimiento" type="checkbox" value="si" required aria-describedby="e-consentimiento">
+      <span>Acepto que CSPM utilice estos datos para responder mi consulta, según la <a href="/privacidad/">política de privacidad</a>.</span>
+    </label>
+    <span class="field__error" id="e-consentimiento" aria-live="polite"></span>
+  </div>
+  <div class="form-status" role="status" aria-live="polite" data-form-status></div>
+  <div class="btn-row">
+    <button class="btn btn--primary" type="submit">Enviar solicitud</button>
+    <span class="muted" style="font-size:var(--fs-sm)">Respuesta por correo. Datos usados solo para esta consulta.</span>
+  </div>
+  <noscript><p class="callout">El envío del formulario requiere JavaScript. También podés escribir a <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>.</p></noscript>
+</form>

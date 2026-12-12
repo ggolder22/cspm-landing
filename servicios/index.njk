@@ -1,0 +1,42 @@
+---
+layout: layouts/page.njk
+title: Servicios prioritarios
+seoTitle: "Servicios ambientales prioritarios — CSPM"
+description: "Diagnóstico ambiental 360°, inventario de huella de carbono, departamento ambiental externo, piloto Environmental BIM y optimización ambiental de obras."
+lead: "Cinco servicios con problema, alcance, entregables y proceso de contratación definidos."
+eyebrow: Servicios
+breadcrumbs:
+  - { label: "Servicios", url: "/servicios/" }
+---
+<section class="section section--white">
+  <div class="container">
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">Comparación de servicios prioritarios</caption>
+        <thead><tr><th scope="col">Servicio</th><th scope="col">Para quién</th><th scope="col">Entregable principal</th><th scope="col">Unidad</th></tr></thead>
+        <tbody>
+          {%- for p in products %}
+          <tr>
+            <th scope="row" style="text-transform:none;font-family:var(--font-sans);font-size:var(--fs-sm);letter-spacing:0;color:var(--ink);background:none"><a href="/servicios/{{ p.slug }}/">{{ p.name }}</a></th>
+            <td>{{ p.problem | truncate(140) }}</td>
+            <td>{{ p.deliverables[0] }}</td>
+            <td>{{ (units | bySlug(p.unit)).code }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="grid-3 mt-7">
+      {%- for p in products %}
+      <article class="card card--link">
+        <h2 style="font-size:var(--fs-lg)"><a class="stretched" href="/servicios/{{ p.slug }}/" style="text-decoration:none;color:inherit">{{ p.name }}</a></h2>
+        <p>{{ p.summary }}</p>
+        <span class="link-arrow">{{ p.cta }}</span>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="callout mt-6">No publicamos precios: cada propuesta se cotiza según alcance, cantidad de sitios y disponibilidad de información, después de una reunión técnica inicial sin costo.</p>
+  </div>
+</section>
+{%- set cta = { label: "Pedir una cotización" } %}
+{% include "partials/cta-band.njk" %}

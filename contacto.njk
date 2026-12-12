@@ -1,0 +1,35 @@
+---
+layout: layouts/page.njk
+permalink: /contacto/
+title: Contacto
+heading: Solicitá una reunión técnica
+seoTitle: "Contacto — Solicitar reunión técnica o cotización | CSPM San Juan"
+description: "Contactá a CSPM para solicitar una reunión técnica, una cotización, un diagnóstico ambiental, una huella de carbono o un proyecto piloto Environmental BIM."
+lead: "Contanos qué necesitás. Respondemos por correo para coordinar una primera conversación técnica, sin costo."
+eyebrow: Contacto
+breadcrumbs:
+  - { label: "Contacto", url: "/contacto/" }
+scripts: ["/js/contact-validate.js", "/js/contact.js"]
+---
+<section class="section section--white">
+  <div class="container split split--wide-right">
+    <div>
+      <h2 style="font-size:var(--fs-xl)">Qué pasa después</h2>
+      <ol class="steps">
+        <li><h3>Leemos tu consulta</h3><p>Y te respondemos por correo para coordinar.</p></li>
+        <li><h3>Reunión técnica</h3><p>Virtual o presencial en San Juan. Sin costo.</p></li>
+        <li><h3>Propuesta</h3><p>Alcance, entregables, plazo y honorarios cerrados.</p></li>
+      </ol>
+      <h2 class="mt-7" style="font-size:var(--fs-lg)">Otros canales</h2>
+      <ul class="check-list">
+        <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+        <li><a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phone }}</a></li>
+        <li><a href="{{ site.contact.instagram }}" target="_blank" rel="noopener">Instagram {{ site.contact.instagramHandle }}</a></li>
+      </ul>
+      <p class="muted" style="font-size:var(--fs-sm)">Base en {{ site.region }}. Trabajo presencial en Cuyo y remoto o con visitas programadas en el resto del país.</p>
+    </div>
+    <div class="form-card">
+      {% include "partials/contact-form.njk" %}
+    </div>
+  </div>
+</section>

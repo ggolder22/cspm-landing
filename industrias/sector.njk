@@ -1,0 +1,59 @@
+---
+layout: layouts/page.njk
+pagination:
+  data: sectors
+  size: 1
+  addAllPagesToCollections: true
+  alias: sector
+permalink: "/industrias/{{ sector.slug }}/"
+eleventyComputed:
+  title: "{{ sector.name }}"
+  eyebrow: "Industrias · {{ sector.name }}"
+  heading: "Ingeniería y gestión ambiental para {{ sector.name | lower }}"
+  seoTitle: "{{ sector.seoTitle }}"
+  description: "{{ sector.description }}"
+  lead: "{{ sector.intro }}"
+  breadcrumbs:
+    - { label: "Industrias", url: "/industrias/" }
+    - { label: "{{ sector.name }}", url: "/industrias/{{ sector.slug }}/" }
+  heroCta: { label: "{{ sector.cta }}", url: "/contacto/?sector={{ sector.slug }}#formulario" }
+---
+{%- set relUnits = units | bySlugs(sector.units) -%}
+{%- set relProducts = products | bySlugs(sector.products) -%}
+<section class="section section--white">
+  <div class="container grid-2">
+    <div>
+      <p class="eyebrow">Problemas frecuentes</p>
+      <h2 style="font-size:var(--fs-xl)">Lo que suele pasar</h2>
+      <ul class="dash-list">{% for p in sector.problems %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <p class="eyebrow">Soluciones disponibles</p>
+      <h2 style="font-size:var(--fs-xl)">Cómo lo abordamos</h2>
+      <ul class="check-list">{% for s in sector.solutions %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--even">
+    <div>
+      <p class="eyebrow">Beneficios potenciales</p>
+      <h2 style="font-size:var(--fs-xl)">Qué se puede ganar</h2>
+      <ul class="check-list">{% for b in sector.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+      <p class="muted" style="font-size:var(--fs-sm)">Beneficios potenciales: se cuantifican caso por caso.</p>
+    </div>
+    <div>
+      <p class="eyebrow">Servicios relacionados</p>
+      <ul class="grid" style="list-style:none;padding:0;margin:0">
+        {%- for p in relProducts %}
+        <li class="card card--link"><h3 style="font-size:1.05rem"><a class="stretched" href="/servicios/{{ p.slug }}/" style="text-decoration:none;color:inherit">{{ p.name }}</a></h3><p style="font-size:var(--fs-sm)">{{ p.summary }}</p></li>
+        {%- endfor %}
+      </ul>
+      <p class="mt-5" style="font-size:var(--fs-sm)">Unidades: {% for u in relUnits %}<a href="/soluciones/{{ u.slug }}/">{{ u.code }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </div>
+  </div>
+</section>
+
+{%- set cta = { title: sector.cta, text: "Contanos tu situación. En una reunión técnica inicial sin costo definimos si hay un alcance de trabajo posible.", label: sector.cta, sector: sector.slug } %}
+{% include "partials/cta-band.njk" %}

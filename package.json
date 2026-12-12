@@ -1,11 +1,13 @@
 {
   "name": "cspm-landing",
   "version": "1.0.0",
-  "description": "- `index.html` — la landing page completa - `vercel.json` — configuración de Vercel - `README.md` — este archivo",
-  "main": "index.js",
+  "description": "Sitio web de CSPM — Ingeniería Ambiental e Industrial (Eleventy + Vercel)",
   "scripts": {
     "build": "npx @11ty/eleventy",
-    "dev": "npx @11ty/eleventy --serve --watch"
+    "dev": "npx @11ty/eleventy --serve --watch",
+    "test:unit": "node --test tests/calc.test.js tests/contact.test.js",
+    "test:site": "node scripts/check-site.js",
+    "test": "npm run test:unit && npm run build && npm run test:site"
   },
   "repository": {
     "type": "git",
@@ -21,5 +23,8 @@
   "homepage": "https://github.com/ggolder22/cspm-landing#readme",
   "devDependencies": {
     "@11ty/eleventy": "^3.1.5"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

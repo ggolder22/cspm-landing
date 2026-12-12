@@ -1,0 +1,17 @@
+{#- Uso: {% set cta = { title, text, label, servicio, sector } %}{% include "partials/cta-band.njk" %} -#}
+{%- set _q = [] -%}
+{%- if cta.servicio %}{% set _x = _q.push("servicio=" ~ cta.servicio) %}{% endif -%}
+{%- if cta.sector %}{% set _x = _q.push("sector=" ~ cta.sector) %}{% endif -%}
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>{{ cta.title or "Conversemos sobre tu caso" }}</h2>
+        <p>{{ cta.text or "Una reunión técnica inicial, sin costo, para entender la necesidad y definir si hay un alcance de trabajo posible." }}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href="/contacto/{% if _q.length %}?{{ _q | join('&') }}{% endif %}#formulario">{{ cta.label or "Solicitar reunión técnica" }}</a>
+      </div>
+    </div>
+  </div>
+</section>

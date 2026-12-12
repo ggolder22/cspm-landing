@@ -1,0 +1,43 @@
+---
+layout: layouts/tool.njk
+permalink: /herramientas/simulador-eficiencia-energetica/
+toolSlug: simulador-eficiencia-energetica
+title: Simulador de eficiencia energética
+seoTitle: "Simulador de eficiencia energética industrial y retorno de inversión — CSPM"
+description: "Calculá el ahorro de energía por uso, el ahorro económico con tu tarifa y el retorno simple de una inversión en eficiencia energética. Herramienta ilustrativa."
+lead: "Ahorro de energía por uso, ahorro económico con tu tarifa y retorno simple de la inversión."
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+  - { label: "Eficiencia energética", url: "/herramientas/simulador-eficiencia-energetica/" }
+columns:
+  - { key: uso, label: "Uso de energía", type: text, placeholder: "Ej. aire comprimido" }
+  - { key: consumo, label: "Consumo", type: number, unit: "kWh/año" }
+  - { key: ahorro, label: "Medida 1", type: number, unit: "% ahorro", max: 100 }
+  - { key: ahorro2, label: "Medida 2", type: number, unit: "% ahorro", max: 100 }
+rows:
+  - { uso: "Iluminación" }
+  - { uso: "Motores y bombas" }
+  - { uso: "Climatización" }
+  - { uso: "Aire comprimido" }
+formula: |
+  Consumo del escenario   C₁ = C₀ × (1 − a₁) × (1 − a₂)
+  Ahorro de energía       ΔE = Σ C₀ − Σ C₁            [kWh/año]
+  Ahorro económico        $ = ΔE × tarifa             [$/año]
+  Retorno simple          Inversión ÷ $               [años]
+  Emisiones evitadas      ΔE × factor (opcional)      [kg CO₂e/año]
+assumptions:
+  - "Dos medidas sobre el mismo uso se combinan en secuencia (no se suman)."
+  - "La tarifa es un valor medio por kWh que definís vos; no contempla cargos fijos, potencia ni variaciones de precio."
+  - "El retorno simple no considera inflación, financiamiento, mantenimiento ni vida útil."
+  - "Las emisiones evitadas solo se calculan si ingresás un factor de emisión de la electricidad con su fuente."
+---
+{%- from "partials/tool-table.njk" import toolTable -%}
+<h2 style="font-size:var(--fs-lg)">Usos de energía eléctrica</h2>
+{{ toolTable("t-energia", columns, rows, "Usos de energía y medidas de ahorro") }}
+<h2 class="mt-6" style="font-size:var(--fs-lg)">Datos económicos y de emisiones</h2>
+<div class="form__row form__row--2 mt-4">
+  <div class="field"><label for="tarifa">Tarifa media <span class="opt">($/kWh)</span></label><input id="tarifa" name="tarifa" type="number" step="any" min="0" inputmode="decimal"></div>
+  <div class="field"><label for="inversion">Inversión total de las medidas <span class="opt">($)</span></label><input id="inversion" name="inversion" type="number" step="any" min="0" inputmode="decimal"></div>
+  <div class="field"><label for="factor">Factor de emisión de la red <span class="opt">(kg CO₂e/kWh, opcional)</span></label><input id="factor" name="factor" type="number" step="any" min="0" inputmode="decimal"></div>
+  <div class="field"><label for="fuenteFactor">Fuente del factor <span class="opt">(opcional)</span></label><input id="fuenteFactor" name="fuenteFactor" type="text" maxlength="80"></div>
+</div>

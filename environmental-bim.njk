@@ -1,0 +1,114 @@
+---
+layout: layouts/page.njk
+permalink: /environmental-bim/
+title: Environmental BIM
+heading: "El mejor momento para reducir el impacto ambiental de una obra es antes de construirla."
+heroCode: CSPM Environmental BIM
+seoTitle: "Environmental BIM: BIM ambiental y carbono incorporado en obras — CSPM"
+description: "Environmental BIM de CSPM: análisis de carbono incorporado, agua, energía y residuos sobre modelos BIM, planos y cómputos de obras, antes de construir."
+lead: "Una capa de análisis ambiental sobre la ingeniería que tu proyecto ya tiene: modelos BIM, planos, cómputos métricos y especificaciones técnicas."
+breadcrumbs:
+  - { label: "Environmental BIM", url: "/environmental-bim/" }
+heroCta: { label: "Solicitar proyecto piloto", url: "/contacto/?servicio=piloto-environmental-bim#formulario" }
+heroCta2: { label: "Ver la metodología", url: "#metodologia" }
+---
+<section class="section section--white">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Qué es</p>
+      <h2>BIM ambiental aplicado a decisiones de diseño</h2>
+      <p class="lead">Environmental BIM es una metodología de servicios de ingeniería de CSPM. Toma la información de un proyecto —con o sin modelo BIM— y la convierte en una línea base ambiental proyectada para comparar alternativas antes de construir.</p>
+      <p>En una obra, la mayor parte del carbono incorporado, del consumo de agua y de los residuos queda determinada por decisiones de diseño: materiales, sistemas constructivos, logística y secuencias. Cuando esas decisiones se toman sin información ambiental, después solo queda medir el impacto.</p>
+    </div>
+    <div class="callout callout--info">
+      <p><strong>Estado de la metodología.</strong> Environmental BIM es una metodología de servicio <strong>en desarrollo y validación comercial</strong>, que se ofrece hoy en formato de <a href="/servicios/piloto-environmental-bim/">proyecto piloto</a>.</p>
+      <p>No es una dimensión BIM oficialmente normalizada ni un software propio: es un servicio de ingeniería que usa los modelos y documentos existentes del proyecto.</p>
+      <p>Las referencias de cálculo (ISO 14040/14044, ISO 14067, GHG Protocol) y las fuentes de factores se acuerdan y documentan en cada caso.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="t-pilares">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Pilares</p>
+      <h2 id="t-pilares">Seis dimensiones de análisis</h2>
+    </div>
+    <div class="grid-3">
+      {%- for p in bim.pillars %}
+      <div class="card pillar pillar--{{ p.key }}"><p class="card__code">{{ "0" if loop.index < 10 }}{{ loop.index }}</p><h3>{{ p.name }}</h3><p>{{ p.desc }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--white" id="metodologia" aria-labelledby="t-met">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Metodología</p>
+      <h2 id="t-met">Once pasos, de la ingeniería a los indicadores reales</h2>
+      <p class="lead">Tocá cada paso para ver qué se hace y qué se obtiene. Los pasos 1 a 9 ocurren durante el diseño; el 10 y el 11, durante la obra.</p>
+    </div>
+    <div class="flow">
+      {%- for phase in bim.phases %}
+      <div class="flow__phase">
+        <div class="flow__phase-head"><h3>Fase {{ loop.index }} · {{ phase.name }}</h3><span>{{ phase.note }}</span></div>
+        <ol class="flow__steps{% if phase.steps.length > 3 %} flow__steps--cols{% endif %}" start="{{ phase.steps[0].n }}">
+          {%- for s in phase.steps %}
+          <li class="flow__step{% if phase.build %} flow__step--build{% endif %}">
+            <details{% if s.n == 1 %} open{% endif %}>
+              <summary><span class="flow__n" aria-hidden="true">{{ s.n }}</span>{{ s.name }}</summary>
+              <div class="flow__body"><p>{{ s.desc }}</p><p class="flow__out">Resultado: {{ s.out }}</p></div>
+            </details>
+          </li>
+          {%- endfor %}
+        </ol>
+      </div>
+      {%- if not loop.last %}<p class="flow__gate">Decisión del cliente · inicio de obra</p>{% endif %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--even">
+    <div>
+      <p class="eyebrow">Aplicaciones</p>
+      <h2>Dónde se aplica</h2>
+      <ul class="chips">{% for a in bim.applications %}<li><span class="chip">{{ a }}</span></li>{% endfor %}</ul>
+      <p class="mt-5"><a class="link-arrow" href="/industrias/mineria/">Minería</a> · <a class="link-arrow" href="/industrias/construccion/">Construcción</a> · <a class="link-arrow" href="/industrias/parques-fotovoltaicos/">Parques fotovoltaicos</a></p>
+    </div>
+    <div>
+      <p class="eyebrow">Beneficios potenciales</p>
+      <h2>Qué puede aportar</h2>
+      <ul class="check-list">{% for b in bim.benefits %}<li>{{ b }}</li>{% endfor %}</ul>
+      <p class="muted" style="font-size:var(--fs-sm)">Son beneficios potenciales: su magnitud depende de cada proyecto y se cuantifica en el análisis. CSPM no publica reducciones que no hayan sido medidas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Información de entrada</p>
+      <h2>Qué necesitamos para empezar</h2>
+      <ul class="check-list">
+        <li>Modelo BIM (IFC o formato nativo), si existe.</li>
+        <li>Planos y cómputos métricos.</li>
+        <li>Especificaciones técnicas y pliegos.</li>
+        <li>Ubicación del sitio y logística prevista.</li>
+        <li>Objetivos del cliente: costo, plazo, requisitos ESG.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <p class="card__code">Probalo con tus números</p>
+      <h3>Comparador de alternativas constructivas</h3>
+      <p>Una versión simplificada del paso 7: compará dos alternativas por carbono incorporado y agua con tus cantidades y factores.</p>
+      <a class="link-arrow" href="/herramientas/comparador-alternativas-constructivas/">Abrir el comparador</a>
+    </div>
+  </div>
+</section>
+
+{{ "Environmental BIM" | ldService(site, page.url, description) | safe }}
+{%- set cta = { title: "Proyecto piloto Environmental BIM", text: "Elegimos juntos un alcance acotado —una obra, un edificio o un paquete de ingeniería— para validar el valor de la metodología con riesgo y costo controlados.", label: "Solicitar proyecto piloto", servicio: "piloto-environmental-bim" } %}
+{% include "partials/cta-band.njk" %}

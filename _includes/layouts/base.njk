@@ -1,0 +1,130 @@
+{%- from "partials/logo.njk" import logo -%}
+{%- set pageTitle = seoTitle or (title ~ " — CSPM Ingeniería Ambiental e Industrial") -%}
+{%- set canonical = page.url | absUrl(site.url) -%}
+{%- set ogImg = (image or site.ogImage) | absUrl(site.url) -%}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+{%- if noindex %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}
+<meta name="author" content="{{ site.person.displayName }}">
+<meta name="google-site-verification" content="{{ site.googleVerification }}">
+<meta name="theme-color" content="#1E2621">
+<meta property="og:site_name" content="CSPM">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:title" content="{{ ogTitle or pageTitle }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ ogImg }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<link rel="stylesheet" href="/css/cspm.css">
+{{ site | ldBase(page.url, breadcrumbs) | safe }}
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand" aria-label="CSPM — Inicio">
+      {{ logo("light") }}
+      <span><span class="brand__name">CSPM</span><span class="brand__desc">{{ site.descriptor }}</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"></span><span>Menú</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <ul>
+        {%- for item in nav.main %}
+        {%- set active = (item.url == "/" and page.url == "/") or (item.url != "/" and (page.url.startsWith(item.url) or (item.url == "/soluciones/" and page.url.startsWith("/servicios/")) or (item.url == "/recursos/" and (page.url.startsWith("/blog/") or page.url.startsWith("/preguntas-frecuentes/"))))) %}
+        <li{% if item.children %} class="has-submenu"{% endif %}>
+          <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% elif active %} aria-current="true"{% endif %}>{{ item.label }}</a>
+          {%- if item.children %}
+          <button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="sub-{{ loop.index }}"><span class="visually-hidden">Abrir submenú {{ item.label }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <ul class="submenu" id="sub-{{ loop.index }}">
+            {%- for c in item.children %}
+            <li><a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.label }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+        <li class="nav-cta"><a class="btn btn--primary btn--sm" href="{{ nav.cta.url }}">{{ nav.cta.label }}</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+{{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="brand" aria-label="CSPM — Inicio">
+          {{ logo("dark") }}
+          <span><span class="brand__name">CSPM</span><span class="brand__desc">{{ site.descriptor }}</span></span>
+        </a>
+        <p class="mt-4">{{ site.tagline }}</p>
+        <p>Dirección técnica: {{ site.person.displayName }}<br>Ingeniero electromecánico · Mat. prof. 5193</p>
+      </div>
+      <div>
+        <h2>Soluciones</h2>
+        <ul>
+          {%- for u in units %}<li><a href="/soluciones/{{ u.slug }}/">{{ u.name }}</a></li>{% endfor %}
+          <li><a href="/environmental-bim/">Environmental BIM</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Servicios</h2>
+        <ul>
+          {%- for p in products %}<li><a href="/servicios/{{ p.slug }}/">{{ p.name }}</a></li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h2>Empresa</h2>
+        <ul>
+          <li><a href="/nosotros/">Nosotros</a></li>
+          <li><a href="/industrias/">Industrias</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/herramientas/">Herramientas</a></li>
+          <li><a href="/recursos/">Recursos</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/preguntas-frecuentes/">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+          <li><a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phone }}</a></li>
+          <li><a href="{{ site.contact.instagram }}" rel="noopener" target="_blank">Instagram {{ site.contact.instagramHandle }}</a></li>
+          <li>{{ site.region }}</li>
+        </ul>
+        <p class="mt-4"><a class="btn btn--light btn--sm" href="/contacto/">Solicitar reunión técnica</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ site.year }} CSPM · Circular Solar Process Management · Metodología de segunda vida fotovoltaica registrada ante la DNDA</span>
+      <span><a href="/privacidad/">Privacidad</a></span>
+    </div>
+  </div>
+</footer>
+<script src="/js/site.js" defer></script>
+{%- if scripts %}{% for s in scripts %}
+<script src="{{ s }}" defer></script>
+{%- endfor %}{% endif %}
+</body>
+</html>

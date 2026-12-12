@@ -1,0 +1,39 @@
+---
+layout: layouts/tool.njk
+permalink: /herramientas/simulador-recuperacion-materiales/
+toolSlug: simulador-recuperacion-materiales
+title: Simulador de recuperación de materiales
+seoTitle: "Simulador de recuperación de materiales — CSPM"
+description: "Estimá cómo se distribuye la masa de un lote de paneles solares, baterías, luminarias u otros activos entre reúso, reciclaje y disposición final. Herramienta ilustrativa."
+lead: "Distribución de la masa de un lote de activos entre reúso, reciclaje y disposición final."
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+  - { label: "Recuperación de materiales", url: "/herramientas/simulador-recuperacion-materiales/" }
+columns:
+  - { key: item, label: "Ítem", type: text, placeholder: "Ej. módulos 330 W" }
+  - { key: cantidad, label: "Cantidad", type: number, unit: "unidades" }
+  - { key: masa, label: "Masa unitaria", type: number, unit: "kg/unidad (dato de placa)" }
+  - { key: reuso, label: "Reúso", type: number, unit: "% estimado", max: 100 }
+  - { key: reciclaje, label: "Reciclaje", type: number, unit: "% estimado", max: 100 }
+rows:
+  - { item: "Paneles fotovoltaicos" }
+  - { item: "Baterías" }
+  - { item: "Luminarias" }
+formula: |
+  Masa del ítem      M = cantidad × masa unitaria
+  Reúso              M × % reúso
+  Reciclaje          M × % reciclaje
+  Disposición        M − reúso − reciclaje
+  Desviado           reúso + reciclaje
+
+  Reúso + reciclaje ≤ 100 % (fracciones excluyentes)
+assumptions:
+  - "Cada kilogramo se asigna a un solo destino: no puede contarse como reusado y reciclado a la vez."
+  - "La masa unitaria debe tomarse de la placa o ficha técnica del fabricante."
+  - "Los porcentajes de reúso son una hipótesis: el valor real surge del diagnóstico técnico de cada unidad (en módulos, clasificación A/B/C)."
+  - "El reciclaje y la disposición final los realizan operadores habilitados; CSPM no es operador de residuos."
+  - "No estima emisiones evitadas: hacerlo requiere definir un escenario de referencia y evitar mezclarlo con un inventario de emisiones."
+---
+{%- from "partials/tool-table.njk" import toolTable -%}
+<h2 style="font-size:var(--fs-lg)">Composición del lote</h2>
+{{ toolTable("t-materiales", columns, rows, "Ítems del lote") }}

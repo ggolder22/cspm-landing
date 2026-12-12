@@ -1,0 +1,58 @@
+---
+layout: layouts/page.njk
+title: Soluciones
+heading: Soluciones de ingeniería ambiental e industrial
+seoTitle: "Soluciones de ingeniería ambiental e industrial — CSPM San Juan"
+description: "Cuatro unidades de negocio: consultoría y gestión ambiental, huella de carbono e hídrica, economía circular e ingeniería industrial. Conocé los servicios de CSPM."
+lead: "Cuatro unidades de negocio con un mismo criterio: prevenir, reducir y optimizar impactos desde las primeras etapas de ingeniería."
+eyebrow: Soluciones
+breadcrumbs:
+  - { label: "Soluciones", url: "/soluciones/" }
+---
+{%- from "partials/icons.njk" import icon -%}
+<section class="section section--white">
+  <div class="container">
+    <div class="grid-2">
+      {%- for u in units %}
+      <article class="card card--link unit-card" data-unit="{{ u.slug }}">
+        <div class="card__icon">{{ icon(u.icon) }}</div>
+        <p class="card__code">{{ u.code }}</p>
+        <h2 style="font-size:var(--fs-lg)"><a class="stretched" href="/soluciones/{{ u.slug }}/" style="text-decoration:none;color:inherit">{{ u.headline }}</a></h2>
+        <ul>
+          {%- for s in u.services %}<li>{{ s.name }}</li>{% endfor %}
+        </ul>
+        <span class="link-arrow">Ver {{ u.name }}</span>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Servicios prioritarios</p>
+      <h2>Por dónde empezar</h2>
+      <p class="lead">Cinco servicios con alcance y entregables definidos, pensados para resolver las necesidades más frecuentes.</p>
+    </div>
+    <div class="grid-3">
+      {%- for p in products %}
+      <article class="card card--link">
+        <p class="card__code">{{ (units | bySlug(p.unit)).code }}</p>
+        <h3><a class="stretched" href="/servicios/{{ p.slug }}/" style="text-decoration:none;color:inherit">{{ p.name }}</a></h3>
+        <p>{{ p.summary }}</p>
+        <span class="link-arrow">Ver detalle</span>
+      </article>
+      {%- endfor %}
+      <article class="card card--link">
+        <p class="card__code">Servicio estratégico</p>
+        <h3><a class="stretched" href="/environmental-bim/" style="text-decoration:none;color:inherit">Environmental BIM</a></h3>
+        <p>Análisis ambiental sobre la ingeniería de una obra, antes de construirla.</p>
+        <span class="link-arrow">Conocer la metodología</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+{%- set cta = { title: "¿No sabés qué servicio necesitás?", text: "Contanos el problema. En la reunión técnica inicial definimos juntos el alcance adecuado.", label: "Solicitar reunión técnica", servicio: "no-se" } %}
+{% include "partials/cta-band.njk" %}

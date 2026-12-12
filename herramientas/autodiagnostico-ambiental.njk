@@ -1,0 +1,39 @@
+---
+layout: layouts/tool.njk
+permalink: /herramientas/autodiagnostico-ambiental/
+toolSlug: autodiagnostico-ambiental
+title: Autodiagnóstico ambiental empresarial
+seoTitle: "Autodiagnóstico ambiental para empresas (gratis, 6 minutos) — CSPM"
+description: "Cuestionario de 24 preguntas en 6 áreas —cumplimiento, residuos, energía, agua, emisiones y gestión— para conocer el nivel de madurez ambiental de tu organización."
+lead: "24 preguntas en 6 áreas para conocer el nivel de madurez de la gestión ambiental de tu organización."
+breadcrumbs:
+  - { label: "Herramientas", url: "/herramientas/" }
+  - { label: "Autodiagnóstico ambiental", url: "/herramientas/autodiagnostico-ambiental/" }
+formula: |
+  Respuesta     No = 0 · Parcial = 1 · Sí = 2
+  Área          Σ respuestas ÷ (2 × preguntas respondidas)
+  Total         Σ de todas las respuestas ÷ (2 × respondidas)
+
+  Nivel   < 25 % Inicial · < 50 % Básico · < 75 % Intermedio · ≥ 75 % Avanzado
+assumptions:
+  - "Mide el grado de implementación declarado por quien responde, no el desempeño ambiental real ni el cumplimiento legal."
+  - "Todas las preguntas pesan lo mismo; en un diagnóstico profesional se ponderan según la actividad y sus riesgos."
+  - "Las preguntas sin responder no se cuentan."
+---
+<p class="muted" style="font-size:var(--fs-sm)">Respondé con honestidad: el resultado es solo para vos.</p>
+{%- for area in diagnostico.areas %}
+<fieldset class="q-group" data-area="{{ area.key }}" data-name="{{ area.name }}" data-service="{{ area.service }}">
+  <legend>{{ loop.index }}. {{ area.name }}</legend>
+  {%- set ai = loop.index %}
+  {%- for q in area.questions %}
+  <div class="q" data-q role="radiogroup" aria-labelledby="q-{{ ai }}-{{ loop.index }}">
+    <p id="q-{{ ai }}-{{ loop.index }}">{{ q }}</p>
+    <div class="q__opts">
+      <label><input type="radio" name="q-{{ area.key }}-{{ loop.index }}" value="0"> No</label>
+      <label><input type="radio" name="q-{{ area.key }}-{{ loop.index }}" value="1"> Parcial</label>
+      <label><input type="radio" name="q-{{ area.key }}-{{ loop.index }}" value="2"> Sí</label>
+    </div>
+  </div>
+  {%- endfor %}
+</fieldset>
+{%- endfor %}
