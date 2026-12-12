@@ -10,12 +10,12 @@ lead: "Navegar también consume energía y agua. Este sitio estima, mientras lo 
 breadcrumbs:
   - { label: "Huella digital del sitio", url: "/huella-digital/" }
 ---
-{%- set op = footprint.energy.operational -%}
-{%- set emb = footprint.energy.embodied -%}
+{%- set op = huellaWeb.energy.operational -%}
+{%- set emb = huellaWeb.energy.embodied -%}
 {%- set kwhOp = op.dataCenter + op.network + op.device -%}
 {%- set kwhGb = kwhOp + emb.dataCenter + emb.network + emb.device -%}
-{%- set gGb = kwhGb * footprint.gridIntensity -%}
-{%- set lGb = op.dataCenter * footprint.water.dataCenterOnSite + kwhOp * footprint.water.electricityGeneration -%}
+{%- set gGb = kwhGb * huellaWeb.gridIntensity -%}
+{%- set lGb = op.dataCenter * huellaWeb.water.dataCenterOnSite + kwhOp * huellaWeb.water.electricityGeneration -%}
 
 <section class="section section--dark" aria-labelledby="t-live">
   <div class="container">
@@ -42,15 +42,15 @@ breadcrumbs:
       <ol class="steps">
         <li><h3>Medir los datos transferidos</h3><p>El navegador informa cuántos bytes descargó de cada archivo de la página (documento, estilos, scripts, tipografías). Se usa ese valor real, no un promedio.</p></li>
         <li><h3>Convertir datos en energía</h3><p>Cada gigabyte transferido se multiplica por {{ kwhGb | round(3) }} kWh: la energía de los centros de datos, las redes y tu dispositivo, incluida una parte de la energía de fabricarlos (modelo Sustainable Web Design v4).</p></li>
-        <li><h3>Convertir energía en carbono y agua</h3><p>El carbono usa la intensidad media mundial de la red eléctrica ({{ footprint.gridIntensity }} g CO₂e/kWh). El agua suma la refrigeración de los centros de datos y el agua consumida al generar la electricidad.</p></li>
+        <li><h3>Convertir energía en carbono y agua</h3><p>El carbono usa la intensidad media mundial de la red eléctrica ({{ huellaWeb.gridIntensity }} g CO₂e/kWh). El agua suma la refrigeración de los centros de datos y el agua consumida al generar la electricidad.</p></li>
       </ol>
     </div>
     <div>
       <h3>Fórmulas</h3>
       <div class="callout">
         <p class="mono">E = GB × {{ kwhGb | round(3) }} kWh/GB</p>
-        <p class="mono">CO₂e = E × {{ footprint.gridIntensity }} g/kWh</p>
-        <p class="mono mb-0">Agua = GB × {{ op.dataCenter }} kWh/GB × {{ footprint.water.dataCenterOnSite }} L/kWh + GB × {{ kwhOp | round(3) }} kWh/GB × {{ footprint.water.electricityGeneration }} L/kWh</p>
+        <p class="mono">CO₂e = E × {{ huellaWeb.gridIntensity }} g/kWh</p>
+        <p class="mono mb-0">Agua = GB × {{ op.dataCenter }} kWh/GB × {{ huellaWeb.water.dataCenterOnSite }} L/kWh + GB × {{ kwhOp | round(3) }} kWh/GB × {{ huellaWeb.water.electricityGeneration }} L/kWh</p>
       </div>
       <p class="mt-5">Con estos factores, cada gigabyte equivale a unos <strong>{{ gGb | round(0) }} g CO₂e</strong> y <strong>{{ lGb | round(2) }} L de agua</strong>. Una visita típica a este sitio descarga unos pocos cientos de kilobytes: miligramos de CO₂e y fracciones de mililitro de agua.</p>
       <h3 class="mt-6">Factores utilizados</h3>
@@ -60,9 +60,9 @@ breadcrumbs:
           <tbody>
             <tr><td>Energía operativa: centro de datos / red / dispositivo</td><td class="mono">{{ op.dataCenter }} / {{ op.network }} / {{ op.device }} kWh/GB</td></tr>
             <tr><td>Energía incorporada (fabricación): centro de datos / red / dispositivo</td><td class="mono">{{ emb.dataCenter }} / {{ emb.network }} / {{ emb.device }} kWh/GB</td></tr>
-            <tr><td>Intensidad de carbono de la red eléctrica (media mundial)</td><td class="mono">{{ footprint.gridIntensity }} g CO₂e/kWh</td></tr>
-            <tr><td>Agua de refrigeración en centros de datos</td><td class="mono">{{ footprint.water.dataCenterOnSite }} L/kWh</td></tr>
-            <tr><td>Agua consumida en la generación eléctrica</td><td class="mono">{{ footprint.water.electricityGeneration }} L/kWh</td></tr>
+            <tr><td>Intensidad de carbono de la red eléctrica (media mundial)</td><td class="mono">{{ huellaWeb.gridIntensity }} g CO₂e/kWh</td></tr>
+            <tr><td>Agua de refrigeración en centros de datos</td><td class="mono">{{ huellaWeb.water.dataCenterOnSite }} L/kWh</td></tr>
+            <tr><td>Agua consumida en la generación eléctrica</td><td class="mono">{{ huellaWeb.water.electricityGeneration }} L/kWh</td></tr>
           </tbody>
         </table>
       </div>
@@ -90,7 +90,7 @@ breadcrumbs:
       <p>Por eso el sitio es liviano: sin videos de fondo, sin rastreadores publicitarios y con archivos comprimidos y guardados en caché.</p>
       <h3 class="mt-6">Fuentes</h3>
       <ul>
-        {%- for s in footprint.sources %}
+        {%- for s in huellaWeb.sources %}
         <li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.name }}</a></li>
         {%- endfor %}
       </ul>

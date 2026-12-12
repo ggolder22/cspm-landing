@@ -535,6 +535,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums }
 .link-arrow:hover::after { transform: translateX(4px) }
 
 /* ---------- 23. Medidor de huella digital (franja bajo el menú) ---------- */
+/* Los menús desplegables quedan siempre por encima de la franja */
+.site-header__inner { position: relative; z-index: 2 }
+.fp { z-index: 1 }
 @keyframes cspm-scan { from { transform: translateX(-100%) } to { transform: translateX(420%) } }
 .fp { position: relative; opacity: 0; transition: opacity .6s }
 .fp[hidden] { display: none }

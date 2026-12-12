@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { estimate, fmtCO2, fmtWater } = require("../js/footprint.js");
-const F = require("../_data/footprint.js");
+const F = require("../_data/huellaWeb.js");
 
 const close = (a, b, eps = 1e-9) => assert.ok(Math.abs(a - b) < eps, `${a} ≉ ${b}`);
 

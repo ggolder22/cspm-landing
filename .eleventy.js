@@ -32,6 +32,13 @@ module.exports = function (eleventyConfig) {
   const S = require("./lib/schema.js");
   const tag = (obj) => `<script type="application/ld+json">${safeJson(Object.assign({ "@context": "https://schema.org" }, obj))}</script>`;
   const safeJson = (o) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
+  // Factores del medidor de huella: se leen del archivo en cada render (en modo --watch,
+  // la reconstrucción incremental a veces deja indefinido el dato global en el layout).
+  eleventyConfig.addShortcode("fpFactors", () => {
+    const p = require.resolve("./_data/huellaWeb.js");
+    delete require.cache[p];
+    return safeJson(require(p));
+  });
   eleventyConfig.addFilter("ldBase", (site, url, crumbs) => `<script type="application/ld+json">${safeJson(S.graph(site, url, crumbs))}</script>`);
   eleventyConfig.addFilter("ldUnit", (unit, site, url) => tag(S.service(site, url, { name: unit.code, description: unit.description, category: "Ingeniería ambiental e industrial", offers: unit.services })));
   eleventyConfig.addFilter("ldProduct", (p, site, url, category) => tag(S.service(site, url, { name: p.name, description: p.description, category })));

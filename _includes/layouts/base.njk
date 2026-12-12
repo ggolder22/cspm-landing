@@ -145,7 +145,7 @@
     </div>
   </div>
 </footer>
-<script type="application/json" id="fp-factors">{{ footprint | dump | safe }}</script>
+<script type="application/json" id="fp-factors">{% fpFactors %}</script>
 <script src="/js/site.js" defer></script>
 <script src="/js/footprint.js" defer></script>
 {%- if scripts %}{% for s in scripts %}

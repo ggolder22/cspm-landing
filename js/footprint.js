@@ -1,7 +1,7 @@
 /* CSPM — Medidor de huella digital de la visita.
  * Mide los bytes que el navegador realmente transfirió (Resource Timing API), los acumula
  * mientras la persona navega (sessionStorage, no sale del navegador) y estima energía,
- * CO2e y agua con los factores de _data/footprint.js. Es una estimación, no una medición verificada.
+ * CO2e y agua con los factores de _data/huellaWeb.js. Es una estimación, no una medición verificada.
  * UMD: la función estimate() se prueba en Node (tests/footprint.test.js). */
 (function (root, factory) {
   var api = factory();

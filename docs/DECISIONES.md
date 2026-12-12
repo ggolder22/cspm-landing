@@ -29,7 +29,7 @@
 
 ## Medidor de huella digital del sitio (diciembre 2026)
 - **Qué mide**: los bytes que el navegador realmente transfirió de este sitio (Resource Timing API, `transferSize`), acumulados en la pestaña con `sessionStorage`. No es un número inventado ni un contador que sube solo: si no se descargan datos, no aumenta.
-- **Cómo estima**: modelo Sustainable Web Design v4 (0,300 kWh/GB) con 494 g CO₂e/kWh. Agua: 1,8 L/kWh de refrigeración en centros de datos, aplicado a su energía operativa, más 7,6 L/kWh de generación eléctrica, aplicado a toda la energía operativa (Shehabi et al., 2016, LBNL). Los factores están en `_data/footprint.js` y la página `/huella-digital/` los muestra con sus fuentes.
+- **Cómo estima**: modelo Sustainable Web Design v4 (0,300 kWh/GB) con 494 g CO₂e/kWh. Agua: 1,8 L/kWh de refrigeración en centros de datos, aplicado a su energía operativa, más 7,6 L/kWh de generación eléctrica, aplicado a toda la energía operativa (Shehabi et al., 2016, LBNL). Los factores están en `_data/huellaWeb.js` y la página `/huella-digital/` los muestra con sus fuentes.
 - **Rotulado**: el medidor se presenta como estimación ilustrativa, no como medición verificada ni como inventario de gases de efecto invernadero.
 - **Por qué no muestra un total de todos los visitantes**: sumar las visitas de todas las personas requiere una base de datos en el servidor (por ejemplo Upstash Redis desde el marketplace de Vercel) y una política de privacidad ampliada. Quedó fuera de este alcance porque implica un servicio adicional. Mostrar un total simulado violaría la regla de no inventar datos.
 - **Privacidad**: no sale información del navegador. La política de privacidad lo explica.
