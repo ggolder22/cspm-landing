@@ -6,6 +6,7 @@
       nav_modelo: 'El modelo',
       nav_mineria: 'Minería',
       nav_contacto: 'Contacto',
+      nav_portal: 'Portal clientes',
 
       hero_badge: 'Economía Circular · Futuro Sustentable',
       hero_h1: 'Damos <em>segunda vida</em> a la tecnología solar',
@@ -164,6 +165,7 @@
       nav_modelo: 'The model',
       nav_mineria: 'Mining',
       nav_contacto: 'Contact',
+      nav_portal: 'Client portal',
 
       hero_badge: 'Circular Economy · Sustainable Future',
       hero_h1: 'We give <em>second life</em> to solar technology',
