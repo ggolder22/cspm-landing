@@ -18,5 +18,6 @@ module.exports = {
     { label: "Herramientas", url: "/herramientas/" },
     { label: "Recursos", url: "/recursos/" }
   ],
-  cta: { label: "Solicitar reunión", url: "/contacto/" }
+  cta: { label: "Solicitar reunión", url: "/contacto/" },
+  portal: { label: "Portal clientes", url: "https://app.cspm.com.ar/clientes" }
 };

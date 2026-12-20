@@ -41,6 +41,7 @@
       {{ logo("light") }}
       <span><span class="brand__name">CSPM</span><span class="brand__desc">{{ site.descriptor }}</span></span>
     </a>
+    <a class="portal-link" href="{{ nav.portal.url }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{{ nav.portal.label }}</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="nav-toggle__bars" aria-hidden="true"></span><span>Menú</span>
     </button>
@@ -113,6 +114,7 @@
           <li><a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
           <li><a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phone }}</a></li>
           <li><a href="{{ site.contact.instagram }}" rel="noopener" target="_blank">Instagram {{ site.contact.instagramHandle }}</a></li>
+          <li><a href="{{ nav.portal.url }}">{{ nav.portal.label }}</a></li>
           <li>{{ site.region }}</li>
         </ul>
         <p class="mt-4"><a class="btn btn--light btn--sm" href="/contacto/">Solicitar reunión técnica</a></p>
