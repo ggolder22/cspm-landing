@@ -6,12 +6,34 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; a
 .nav-links a:hover { color: var(--bosque) }
 .nav-cta { background: var(--bosque) !important; color: var(--beige) !important; padding: .55rem 1.4rem; border-radius: 100px; font-weight: 600 !important; transition: background .25s, transform .2s !important }
 .nav-cta:hover { background: var(--oliva) !important; transform: translateY(-1px) }
+.nav-right { display: flex; align-items: center }
+.nav-portal { display: inline-flex; align-items: center; gap: .45rem; margin-left: 1.6rem; padding: .5rem 1.1rem; border: 1.5px solid var(--bosque); border-radius: 100px; color: var(--bosque); font-size: .85rem; font-weight: 600; letter-spacing: .02em; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, transform .2s }
+.nav-portal svg { width: 15px; height: 15px; flex: none }
+.nav-portal:hover { background: var(--bosque); color: var(--beige); transform: translateY(-1px) }
 .lang-switcher { display: flex; align-items: center; gap: .25rem; margin-left: 1.2rem }
 .lang-btn { background: none; border: 1.5px solid rgba(74,103,65,.25); color: var(--muted); font-family: 'DM Mono', monospace; font-size: .68rem; font-weight: 500; letter-spacing: .06em; padding: .28rem .55rem; border-radius: 4px; cursor: pointer; transition: all .2s; line-height: 1 }
 .lang-btn.active { background: var(--bosque); border-color: var(--bosque); color: var(--beige) }
 .lang-btn:hover:not(.active) { border-color: var(--bosque); color: var(--bosque) }
 
+/* Tablet: el menú más el botón de portal no entran con los espacios de escritorio */
+@media (min-width: 641px) and (max-width: 1080px) {
+  nav { padding: 1rem 1.5rem }
+  .nav-links { gap: 1.15rem }
+  .nav-portal { margin-left: 1rem; padding: .45rem .85rem }
+  .lang-switcher { margin-left: .7rem }
+}
+@media (min-width: 641px) and (max-width: 880px) {
+  .nav-portal { padding: .5rem; }
+  .nav-portal span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+}
+@media (min-width: 641px) and (max-width: 780px) {
+  .nav-links { gap: .8rem }
+  .nav-links a { font-size: .8rem }
+  .nav-cta { padding: .5rem 1rem }
+}
 @media (max-width: 640px) {
   nav { padding: 1rem 1.5rem }
   .nav-links { display: none }
+  .nav-portal { margin-left: 0; padding: .42rem .85rem; font-size: .78rem }
+  .lang-switcher { margin-left: .6rem }
 }
