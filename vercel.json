@@ -71,21 +71,28 @@
           "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' mailto:; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/blog/segunda-vida-paneles-solares",
+      "destination": "/blog/posts/segunda-vida-paneles-solares/",
+      "permanent": true
     },
     {
-      "source": "/(.*)",
-      "missing": [
-        {
-          "type": "host",
-          "value": "(www\\.)?cspm\\.com\\.ar"
-        }
-      ],
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
+      "source": "/blog/segunda-vida-paneles-solares/",
+      "destination": "/blog/posts/segunda-vida-paneles-solares/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente",
+      "destination": "/blog/posts/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente/",
+      "destination": "/blog/posts/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente/",
+      "permanent": true
     }
   ]
 }
