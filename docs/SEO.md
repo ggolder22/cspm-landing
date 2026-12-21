@@ -42,3 +42,12 @@ Sin datos de volumen: Search Console no estaba accesible en esta sesión y no se
 4. Publicar 1 artículo técnico por mes, priorizando: huella de carbono para proveedores mineros, carbono incorporado en campamentos, huella hídrica en bodegas.
 5. Sumar casos reales con autorización (es lo que más mejoraría E-E-A-T).
 6. Revisar con criterio GHG Protocol el artículo "por qué el LCA tradicional miente" (suma emisiones evitadas al ciclo de vida) antes de usarlo como pieza comercial ante clientes mineros.
+
+## IndexNow (Bing y otros buscadores)
+- IndexNow avisa a Bing, Yandex, Seznam y Naver qué URLs se publicaron o cambiaron, sin esperar a que las rastreen. Bing alimenta la búsqueda de ChatGPT y de Copilot.
+- La clave pública está en `_data/site.js` (`indexNowKey`) y se publica en `https://www.cspm.com.ar/<clave>.txt` (plantilla `paginas/indexnow-key.njk`). No es un secreto.
+- **Después de cada publicación con cambios de contenido**, ejecutar:
+  - `npm run indexnow` para enviar todas las URLs del sitemap publicado;
+  - `npm run indexnow -- https://www.cspm.com.ar/blog/posts/<artículo>/` para enviar solo algunas.
+- Una respuesta 200 o 202 significa recibido. No garantiza la indexación inmediata.
+- **Bing Webmaster Tools** (métricas e informes) requiere que el titular inicie sesión con su cuenta Microsoft en https://www.bing.com/webmasters. La forma más simple es "Importar desde Google Search Console". También se puede verificar con la meta etiqueta `msvalidate.01`, que hay que agregar en `_includes/layouts/base.njk`.

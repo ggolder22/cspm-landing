@@ -9,6 +9,8 @@ module.exports = {
   lang: "es-AR",
   region: "San Juan, Argentina",
   updated: "2026-12-21",
+  // Clave pública de IndexNow (Bing, Yandex y otros). Se publica en /<clave>.txt; no es un secreto.
+  indexNowKey: "b7b4a0c6e604bcc9b7fb40844d619b55",
   year: new Date().getFullYear(),
   ogImage: "/img/brand/og-cspm.png",
   googleVerification: "SfZ0XSpnWm9tWgcLMdhyjU-jlEQjJGtI3YeM2wgUGBU",
