@@ -27,6 +27,8 @@ module.exports = function (eleventyConfig) {
     (items || []).filter((i) => Array.isArray(i[key]) && i[key].includes(slug))
   );
   eleventyConfig.addFilter("whereEq", (items, key, value) => (items || []).filter((i) => i[key] === value));
+  // URL con caracteres no ASCII codificados (sitemaps); decodeURI evita codificar dos veces.
+  eleventyConfig.addFilter("encodeUrl", (u) => encodeURI(decodeURI(String(u))));
   eleventyConfig.addFilter("absUrl", (path, base) => new URL(path || "/", base).href);
   // Datos estructurados (ver lib/schema.js). Cada filtro devuelve un <script type="application/ld+json"> completo.
   const S = require("./lib/schema.js");

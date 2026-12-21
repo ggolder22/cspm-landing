@@ -7,7 +7,7 @@ eleventyExcludeFromCollections: true
 {%- for p in collections.all %}
 {%- if p.url and not p.data.noindex and p.url.endsWith("/") %}
   <url>
-    <loc>{{ site.url }}{{ p.url }}</loc>
+    <loc>{{ (site.url ~ p.url) | encodeUrl }}</loc>
     <lastmod>{% if p.inputPath.includes("/blog/posts/") %}{{ p.date | dateISO }}{% else %}{{ site.updated }}{% endif %}</lastmod>
   </url>
 {%- endif %}

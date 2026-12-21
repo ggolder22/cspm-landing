@@ -8,7 +8,7 @@ module.exports = {
   locale: "es_AR",
   lang: "es-AR",
   region: "San Juan, Argentina",
-  updated: "2026-12-12",
+  updated: "2026-12-21",
   year: new Date().getFullYear(),
   ogImage: "/img/brand/og-cspm.png",
   googleVerification: "SfZ0XSpnWm9tWgcLMdhyjU-jlEQjJGtI3YeM2wgUGBU",

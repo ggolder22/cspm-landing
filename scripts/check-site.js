@@ -103,7 +103,7 @@ const sitemap = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 for (const loc of locs) {
   if (!loc.startsWith(SITE + "/")) errors.push(`sitemap: URL fuera de dominio ${loc}`);
-  else if (!exists(loc.slice(SITE.length))) errors.push(`sitemap: URL sin página ${loc}`);
+  else if (!exists(decodeURI(loc.slice(SITE.length)))) errors.push(`sitemap: URL sin página ${loc}`);
 }
 if (locs.some((l) => l.includes("/404"))) errors.push("sitemap: incluye 404");
 if (!fs.existsSync(path.join(ROOT, "robots.txt"))) errors.push("falta robots.txt");
