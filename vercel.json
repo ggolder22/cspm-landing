@@ -75,23 +75,8 @@
   ],
   "redirects": [
     {
-      "source": "/blog/segunda-vida-paneles-solares",
-      "destination": "/blog/posts/segunda-vida-paneles-solares/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/segunda-vida-paneles-solares/",
-      "destination": "/blog/posts/segunda-vida-paneles-solares/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente",
-      "destination": "/blog/posts/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente/",
-      "permanent": true
-    },
-    {
-      "source": "/blog/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente/",
-      "destination": "/blog/posts/de-la-cuna-a-la-segunda-vida-por-qué-el-lca-tradicional-miente/",
+      "source": "/blog/:slug(segunda-vida-paneles-solares|de-la-cuna-a-la-segunda-vida-por-[^/]+)/?",
+      "destination": "/blog/posts/:slug/",
       "permanent": true
     }
   ]
