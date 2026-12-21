@@ -26,7 +26,7 @@ module.exports = [
   {
     slug: "proveedores-mineros",
     name: "Proveedores mineros",
-    seoTitle: "Gestión ambiental para proveedores mineros en San Juan — CSPM",
+    seoTitle: "Gestión ambiental para proveedores mineros — CSPM",
     description: "Gestión ambiental, huella de carbono y documentación para proveedores de la minería que deben cumplir requisitos ambientales de las operadoras.",
     intro: "Las operadoras mineras trasladan cada vez más requisitos ambientales a su cadena de suministro: cuestionarios ESG, huella de carbono, gestión de residuos y evidencia documental. Para una pyme proveedora, responder bien puede definir la continuidad de un contrato.",
     problems: [
@@ -44,7 +44,7 @@ module.exports = [
   {
     slug: "construccion",
     name: "Construcción",
-    seoTitle: "Carbono incorporado y evaluación ambiental de obras de construcción — CSPM",
+    seoTitle: "Carbono incorporado y evaluación ambiental de obras — CSPM",
     description: "Evaluación ambiental de obras, carbono incorporado en la construcción, comparación de alternativas constructivas, residuos de obra y Environmental BIM.",
     intro: "En una obra, la mayor parte del impacto ambiental queda fijada cuando se eligen materiales, sistemas constructivos y logística. La ingeniería es el momento de menor costo para mejorar.",
     problems: [
@@ -88,8 +88,8 @@ module.exports = [
   {
     slug: "parques-fotovoltaicos",
     name: "Parques fotovoltaicos",
-    seoTitle: "Segunda vida de paneles solares y gestión de módulos retirados — CSPM",
-    description: "Diagnóstico y clasificación técnica de módulos fotovoltaicos retirados, baterías y luminarias, logística inversa, trazabilidad y evaluación ambiental de parques solares.",
+    seoTitle: "Segunda vida de paneles solares retirados — CSPM",
+    description: "Diagnóstico y clasificación técnica de módulos fotovoltaicos retirados, baterías y luminarias, logística inversa y trazabilidad para parques solares.",
     intro: "Este es el origen de CSPM. Desde 2020 desarrollamos una metodología para evaluar el valor técnico residual de módulos fotovoltaicos retirados, en lugar de descartarlos sin diagnóstico.",
     problems: ["Módulos retirados por roturas, repotenciación o fin de contrato acumulados sin destino.", "Falta de información técnica para decidir entre reúso y disposición.", "Exigencias de trazabilidad sobre el destino de los activos.", "Impacto ambiental de la construcción del parque poco cuantificado."],
     solutions: ["Diagnóstico eléctrico y clasificación A/B/C según metodología CSPM.", "Logística inversa y trazabilidad por unidad.", "Coordinación con operadores habilitados para fracciones no recuperables.", "Evaluación ambiental de obras de nuevos parques."],
@@ -101,7 +101,7 @@ module.exports = [
   {
     slug: "agroindustria",
     name: "Agroindustria",
-    seoTitle: "Huella hídrica y gestión ambiental para la agroindustria en San Juan — CSPM",
+    seoTitle: "Huella hídrica para la agroindustria en San Juan — CSPM",
     description: "Huella hídrica, eficiencia en el uso del agua y la energía, gestión de residuos orgánicos y huella de carbono para empresas agroindustriales.",
     intro: "En una provincia con escasez hídrica, el agua es a la vez un riesgo operativo y una variable de reputación. Los mercados de exportación además exigen datos ambientales de producto.",
     problems: ["Consumo de agua por proceso desconocido.", "Exigencias de huella de carbono e hídrica de compradores externos.", "Residuos orgánicos y efluentes con potencial de valorización no aprovechado.", "Costos energéticos de bombeo, frío y procesamiento."],
@@ -154,7 +154,7 @@ module.exports = [
     slug: "organismos-publicos",
     name: "Organismos públicos",
     seoTitle: "Asistencia técnica ambiental para organismos públicos — CSPM",
-    description: "Asistencia técnica ambiental para municipios y organismos públicos: gestión de residuos, eficiencia energética, evaluación ambiental de obras públicas y economía circular.",
+    description: "Asistencia técnica ambiental para municipios y organismos públicos: residuos, eficiencia energética, evaluación de obras públicas y economía circular.",
     intro: "Municipios y organismos públicos gestionan edificios, alumbrado, obras y residuos con presupuestos ajustados. La economía circular y la eficiencia son también herramientas de ahorro.",
     problems: ["Luminarias y equipos retirados sin evaluación de reúso.", "Obras públicas sin evaluación de impacto de materiales.", "Gestión de residuos con baja trazabilidad."],
     solutions: ["Evaluación técnica de luminarias y activos fotovoltaicos para segunda vida.", "Evaluación ambiental de obras públicas.", "Programas de gestión de residuos y economía circular.", "Eficiencia energética en edificios y alumbrado."],
@@ -166,7 +166,7 @@ module.exports = [
   {
     slug: "empresas-de-servicios",
     name: "Empresas de servicios",
-    seoTitle: "Huella de carbono y gestión ambiental para empresas de servicios — CSPM",
+    seoTitle: "Huella de carbono para empresas de servicios — CSPM",
     description: "Huella de carbono, indicadores ESG y gestión ambiental para empresas de servicios que deben responder a clientes corporativos.",
     intro: "Las empresas de servicios tienen impactos menos visibles (energía de oficinas, viajes, compras), pero reciben los mismos cuestionarios ESG de sus clientes corporativos.",
     problems: ["Cuestionarios ESG de clientes corporativos.", "Sin datos de emisiones de viajes, energía y compras.", "Necesidad de una política ambiental creíble."],

@@ -1,6 +1,8 @@
 ---
 title: "¿Qué es la segunda vida de un panel solar y por qué importa?"
 date: 2026-05-19
+metaTitle: "Segunda vida de un panel solar: qué es y por qué importa"
+metaDescription: "Un panel que ya no sirve en un parque fotovoltaico puede generar energía 10 a 15 años más. Qué falta para medir y documentar ese valor residual."
 excerpt: "Un panel solar que ya no cumple los requisitos de un parque fotovoltaico todavía puede generar energía durante 10 o 15 años más. El problema no es técnico: es la falta de un sistema para certificar ese valor residual."
 tags:
   - segunda vida

@@ -2,8 +2,8 @@
 layout: layouts/base.njk
 ogType: article
 eleventyComputed:
-  seoTitle: "{{ title }} — CSPM"
-  description: "{{ excerpt }}"
+  seoTitle: "{{ metaTitle or (title ~ ' — CSPM') }}"
+  description: "{{ metaDescription or excerpt }}"
   breadcrumbs:
     - { label: "Recursos", url: "/recursos/" }
     - { label: "Blog", url: "/blog/" }

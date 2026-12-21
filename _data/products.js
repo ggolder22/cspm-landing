@@ -37,8 +37,8 @@ module.exports = [
     slug: "inventario-huella-de-carbono",
     name: "Inventario de Huella de Carbono",
     unit: "carbon-water",
-    seoTitle: "Inventario de huella de carbono e inventario GEI en San Juan — CSPM",
-    description: "Inventario de gases de efecto invernadero de organizaciones con referencia en GHG Protocol e ISO 14064-1: alcances 1, 2 y 3 relevantes, datos trazables y plan de reducción.",
+    seoTitle: "Inventario de huella de carbono (GEI) en San Juan — CSPM",
+    description: "Inventario de gases de efecto invernadero con referencia en GHG Protocol e ISO 14064-1: alcances 1, 2 y 3 relevantes, datos trazables y plan de reducción.",
     summary: "Inventario de emisiones de GEI trazable, con alcances definidos y oportunidades de reducción.",
     problem: "Clientes, mandantes, financiadores o la casa matriz solicitan la huella de carbono y la organización no tiene método, datos organizados ni capacidad interna para calcularla de forma defendible.",
     scope: [
@@ -71,8 +71,8 @@ module.exports = [
     slug: "departamento-ambiental-externo",
     name: "Departamento Ambiental Externo",
     unit: "consulting",
-    seoTitle: "Departamento ambiental externo para empresas en San Juan — CSPM",
-    description: "Servicio mensual de gestión ambiental tercerizada: registros, residuos, indicadores, requerimientos de clientes y autoridades, con un ingeniero responsable.",
+    seoTitle: "Departamento ambiental externo en San Juan — CSPM",
+    description: "Gestión ambiental tercerizada mensual: registros, residuos, indicadores y requerimientos de clientes y autoridades, con un ingeniero responsable.",
     summary: "La función ambiental cubierta por un profesional con dedicación mensual, sin crear una estructura propia.",
     problem: "La empresa necesita gestionar lo ambiental de forma continua (registros, residuos, requerimientos de clientes, inspecciones), pero no justifica o no consigue un profesional de tiempo completo.",
     scope: [
@@ -119,7 +119,7 @@ module.exports = [
     name: "Evaluación y optimización ambiental de obras",
     unit: "carbon-water",
     seoTitle: "Evaluación ambiental de obras y carbono incorporado — CSPM",
-    description: "Evaluación y optimización ambiental de obras: carbono incorporado, consumo de agua, energía y residuos de construcción, con comparación de alternativas constructivas.",
+    description: "Evaluación y optimización ambiental de obras: carbono incorporado, agua, energía y residuos de construcción, comparando alternativas constructivas.",
     summary: "Cuantificación del impacto ambiental de una obra y propuestas para reducirlo sin perder viabilidad técnica ni económica.",
     problem: "La obra debe responder a exigencias ambientales del mandante o del financiador, o la empresa quiere diferenciarse, pero no tiene datos del impacto de materiales, transporte y procesos constructivos.",
     scope: [

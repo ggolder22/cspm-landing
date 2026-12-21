@@ -7,8 +7,8 @@ module.exports = [
     name: "Consulting",
     headline: "Consultoría y gestión ambiental para organizaciones que necesitan orden, cumplimiento y decisiones con datos.",
     short: "Diagnósticos, gestión ambiental industrial, residuos, indicadores y departamento ambiental externo.",
-    seoTitle: "Consultoría ambiental en San Juan | Gestión ambiental industrial — CSPM",
-    description: "Consultoría y gestión ambiental para empresas en San Juan y Argentina: diagnósticos, planes de gestión de residuos, indicadores, riesgos y departamento ambiental externo.",
+    seoTitle: "Consultoría ambiental industrial en San Juan — CSPM",
+    description: "Consultoría y gestión ambiental para empresas en San Juan y Argentina: diagnósticos, gestión de residuos, indicadores y departamento ambiental externo.",
     icon: "clipboard",
     problems: [
       "La información ambiental está dispersa en planillas, mails y carpetas, y nadie la consolida.",
@@ -41,8 +41,8 @@ module.exports = [
     name: "Carbon & Water",
     headline: "Medimos, explicamos y reducimos la huella de carbono y la huella hídrica de organizaciones, productos y obras.",
     short: "Huella de carbono organizacional, de producto y de obra, huella hídrica, ACV, planes de reducción e indicadores ESG.",
-    seoTitle: "Huella de carbono y huella hídrica en San Juan | Inventario GEI — CSPM",
-    description: "Inventarios de gases de efecto invernadero, huella de carbono de organizaciones, productos y obras, huella hídrica y planes de reducción con referencias GHG Protocol e ISO 14064, 14067 y 14046.",
+    seoTitle: "Huella de carbono e hídrica en San Juan — CSPM",
+    description: "Inventarios GEI, huella de carbono de organizaciones, productos y obras, huella hídrica y planes de reducción según GHG Protocol e ISO 14064, 14067 y 14046.",
     icon: "chart",
     problems: [
       "Un cliente, mandante o casa matriz pide la huella de carbono y no hay datos ni método.",
@@ -76,8 +76,8 @@ module.exports = [
     name: "Circular",
     headline: "Economía circular aplicada: recuperamos valor de activos y materiales y ordenamos la gestión de residuos con trazabilidad.",
     short: "Segunda vida de activos fotovoltaicos, baterías y luminarias, gestión integral de residuos, logística inversa y trazabilidad.",
-    seoTitle: "Economía circular industrial y segunda vida fotovoltaica — CSPM Circular",
-    description: "Segunda vida de paneles solares, baterías y luminarias, prevención y gestión integral de residuos, logística inversa y trazabilidad ambiental. Metodología CSPM registrada ante la DNDA.",
+    seoTitle: "Economía circular y segunda vida fotovoltaica — CSPM",
+    description: "Segunda vida de paneles solares, baterías y luminarias, gestión integral de residuos, logística inversa y trazabilidad. Metodología registrada ante la DNDA.",
     icon: "loop",
     problems: [
       "Paneles, baterías o luminarias retirados se acumulan sin saber si tienen valor técnico residual.",
@@ -111,8 +111,8 @@ module.exports = [
     name: "Engineering",
     headline: "Ingeniería electromecánica y ambiental para optimizar procesos, energía y activos desde el diseño hasta la operación.",
     short: "Ingeniería electromecánica y ambiental, eficiencia energética, confiabilidad, TPM, Lean, renovables y Environmental BIM.",
-    seoTitle: "Ingeniería ambiental e industrial en San Juan — CSPM Engineering",
-    description: "Ingeniería electromecánica y ambiental, eficiencia energética industrial, optimización de procesos, gestión de activos, confiabilidad, TPM, Lean y Environmental BIM.",
+    seoTitle: "Ingeniería ambiental e industrial en San Juan — CSPM",
+    description: "Ingeniería electromecánica y ambiental, eficiencia energética, optimización de procesos, gestión de activos, confiabilidad, TPM, Lean y Environmental BIM.",
     icon: "gear",
     problems: [
       "La energía es una de las principales partidas de costo y no se sabe dónde se pierde.",

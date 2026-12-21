@@ -34,6 +34,18 @@ collections:
         widget: "text"
         hint: "1-2 oraciones. Aparece en el índice del blog y en los resultados de Google."
 
+      - label: "Título para Google (opcional)"
+        name: "metaTitle"
+        widget: "string"
+        required: false
+        hint: "Hasta 60 caracteres. Si lo dejás vacío se usa el título del artículo."
+
+      - label: "Descripción para Google (opcional)"
+        name: "metaDescription"
+        widget: "text"
+        required: false
+        hint: "Entre 120 y 155 caracteres. Si la dejás vacía se usa el resumen."
+
       - label: "Imagen destacada"
         name: "image"
         widget: "image"

@@ -1,6 +1,8 @@
 ---
 title: "De la cuna a la segunda vida: por qué el LCA tradicional miente"
 date: 2026-05-27
+metaTitle: "De la cuna a la segunda vida: por qué el LCA miente"
+metaDescription: "El análisis de ciclo de vida tradicional termina en la disposición final. En economía circular, ese es justo el momento en que empieza el valor real."
 excerpt: El análisis de ciclo de vida tradicional mide el impacto ambiental de
   un producto hasta su disposición final. Ahí termina. Pero en economía
   circular, ese es exactamente el momento donde empieza el valor real.
