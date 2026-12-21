@@ -19,11 +19,12 @@ Ordenadas por impacto comercial.
 | 13 | Mejoras de seguridad del CMS: validar `state` en `api/auth.js`, fijar versión y SRI de Decap | Desarrollo | — |
 | 14 | Versión en inglés `/en/` para Environmental BIM y Carbon & Water, si aparece demanda internacional | Desarrollo | — |
 
-## Versión de prueba pública (diciembre 2026)
-- A pedido del titular se desactivó **Vercel Authentication** en el proyecto: Settings → Deployment Protection, con `ssoProtection: null`. Desde entonces, todas las vistas previas (`*.vercel.app`) se abren sin login.
-- Las vistas previas no se indexan: `vercel.json` envía `X-Robots-Tag: noindex` a todo dominio que no sea `cspm.com.ar` o `www.cspm.com.ar`, y el `canonical` de cada página apunta a `www.cspm.com.ar`.
-- Direcciones para compartir:
-  - `https://cspm-rediseno.vercel.app`: alias fijo a un despliegue puntual. Hay que volver a apuntarlo después de cada push con `vercel alias set <url-del-despliegue> cspm-rediseno.vercel.app`.
-  - `https://cspm-landing-git-redesign-cspm-envir-64e7d4-ggolder22s-projects.vercel.app`: se actualiza sola con cada push a la rama.
-- **Para revertir**: en Settings → Deployment Protection, activar Vercel Authentication con "Standard Protection".
-- El formulario de contacto en la vista previa responde "no fue enviada" y ofrece el enlace por correo hasta que se configure Resend.
+## Publicación en www.cspm.com.ar (21 de diciembre de 2026)
+- El rediseño se publicó en producción: la rama `redesign/cspm-environmental-engineering` avanzó `main` sin commit de unión (commit 013976f).
+- **Para volver al sitio anterior**: en Vercel → Deployments, promover `dpl_75gHvrwMHBck6Xm5LxvDnHoWWRkn` (commit 5435827: sitio anterior con el botón Portal clientes).
+- **URLs viejas**: `/blog/<artículo>/`, que figuraban en el sitemap anterior y daban 404, redirigen con 308 a `/blog/posts/<artículo>/`. Los CSS y JS del diseño anterior ya no se publican; quedan en `legacy/`.
+- **Duplicados dados de baja**:
+  - se quitó el alias `cspm-rediseno.vercel.app`;
+  - se volvió a activar Vercel Authentication (Standard Protection), así que las vistas previas vuelven a pedir login;
+  - `cspm-landing.vercel.app` redirige con 308 a `www.cspm.com.ar`.
+- **Formulario**: sigue pendiente Resend (`RESEND_API_KEY` y `CONTACT_FROM_EMAIL`). Hasta entonces responde `not_configured` y la persona ve el enlace para escribir por correo.

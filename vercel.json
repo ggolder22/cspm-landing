@@ -93,6 +93,11 @@
       "source": "/blog/de-la-cuna-a-la-segunda-vida-por-:rest/",
       "destination": "/blog/posts/de-la-cuna-a-la-segunda-vida-por-:rest/",
       "permanent": true
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.svg",
+      "permanent": false
     }
   ]
 }
